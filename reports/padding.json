@@ -1,0 +1,14 @@
+{
+  "matched": 10754,
+  "validation": 10755,
+  "random_training_neighbor": 0.06688420912893166,
+  "random_same_padding": 0.09793458649047226,
+  "overall_frequency": {
+    "top1": 0.20520688052068806,
+    "top3": 0.30357973035797303
+  },
+  "same_padding_frequency": {
+    "top1": 0.2612738261273826,
+    "top3": 0.3695955369595537
+  }
+}

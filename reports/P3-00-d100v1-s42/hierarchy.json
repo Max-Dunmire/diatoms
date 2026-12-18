@@ -1,0 +1,32 @@
+{
+  "genus": {
+    "groups": 37,
+    "first_accuracy": 0.7642956764295676,
+    "summed_accuracy": 0.7644816364481637,
+    "changed": 625,
+    "recovered": 207,
+    "lost": 205,
+    "species_errors": 4111,
+    "within": 1576
+  },
+  "prefix": {
+    "groups": 37,
+    "first_accuracy": 0.7642956764295676,
+    "summed_accuracy": 0.7644816364481637,
+    "changed": 625,
+    "recovered": 207,
+    "lost": 205,
+    "species_errors": 4111,
+    "within": 1576
+  },
+  "type": {
+    "groups": 7,
+    "first_accuracy": 0.8356113435611343,
+    "summed_accuracy": 0.8348675034867503,
+    "changed": 530,
+    "recovered": 202,
+    "lost": 210,
+    "species_errors": 4111,
+    "within": 2343
+  }
+}

@@ -1,0 +1,47 @@
+Phase,Experiment or measured run,Count,T4 hours each,Total active hours,Remaining active hours,Colab USD at 1.5 CU per hour incl 50% overhead,Enterprise USD incl 50% overhead
+1,MLP,1,0.00204,0.00204,0.0,0.00046,0.00199
+1,CNN,1,0.03105,0.03105,0.0,0.00698,0.03018
+1,ResNet18,1,0.11781,0.11781,0.0,0.02648,0.11452
+2,P2-00-d100v1-s42,1,0.12818,0.12818,0.0,0.02881,0.12459
+2,P2-00-d100v1-s43,1,0.13303,0.13303,0.0,0.0299,0.12931
+2,P2-00-d100v1-s44,1,0.13248,0.13248,0.0,0.02978,0.12877
+2,P2-00cuda-d100v1-s42,1,0.13253,0.13253,0.0,0.02979,0.12882
+2,P2-01-d100v1-s42,1,0.32937,0.32937,0.0,0.07403,0.32015
+2,P2-02-d100v1-s42,1,0.13294,0.13294,0.0,0.02988,0.12921
+2,P2-03-d100v1-s42,1,0.13218,0.13218,0.0,0.02971,0.12848
+2,P2-04-d100v1-s42,1,0.05249,0.05249,0.0,0.0118,0.05102
+2,P2-05a-d100v1-s42,1,0.02164,0.02164,0.0,0.00486,0.02103
+2,P2-05b-d100v1-s42,1,0.05278,0.05278,0.0,0.01186,0.0513
+2,P2-05b-d100v1-s43,1,0.05275,0.05275,0.0,0.01186,0.05127
+2,P2-05b-d100v1-s44,1,0.05193,0.05193,0.0,0.01167,0.05048
+2,P2-06-d100v1-s42,1,0.05292,0.05292,0.0,0.01189,0.05144
+2,P2-06-d100v1-s43,1,0.05292,0.05292,0.0,0.01189,0.05144
+2,P2-06-d100v1-s44,1,0.05253,0.05253,0.0,0.01181,0.05106
+3,P3-00-d100v1-s42,1,0.131,0.131,0.0,0.02945,0.12734
+3,P3-06-d100v1-s42,1,0.00438,0.00438,0.0,0.00098,0.00426
+3,Grouped winner remaining epochs,11,0.005,0.055,0.055,0.01236,0.05346
+3,Grouped repeated seeds and robustness checks,5,0.15,0.75,0.75,0.16858,0.729
+4,Frozen feature extraction allowance,1,0.5,0.5,0.0,0.11239,0.486
+4,Cached probes and retrieval,1,0.2,0.2,0.2,0.04496,0.1944
+4,ConvNeXt Tiny,3,0.8,2.4,2.4,0.53946,2.3328
+4,ViT small scratch and pretrained,4,1.0,4.0,4.0,0.8991,3.888
+4,EfficientNet B0 and B2,2,0.6,1.2,1.2,0.26973,1.1664
+4,ResNet 50,2,0.5,1.0,1.0,0.22478,0.972
+4,DINOv2 partial LoRA and full,3,1.0,3.0,3.0,0.67433,2.916
+4,MAE and matched supervised ViT,2,1.5,3.0,3.0,0.67433,2.916
+4,Patch size pooling positions heads,6,0.9,5.4,5.4,1.21379,5.2488
+5,Rotation and augmentation sweeps,12,0.2,2.4,2.4,0.53946,2.3328
+5,Equivariant models,4,1.0,4.0,4.0,0.8991,3.888
+5,Shape and texture CNN and ViT,12,0.5,6.0,6.0,1.34865,5.832
+5,Resolution and feature fusion,8,0.7,5.6,5.6,1.25874,5.4432
+5,Multitask variants,4,0.5,2.0,2.0,0.44955,1.944
+6,Learning curves discounted for subsets and reused models,16,0.25,4.0,4.0,0.8991,3.888
+6,Small SimCLR and BYOL pilots,2,3.0,6.0,6.0,1.34865,5.832
+6,Small MAE and autoencoder pilots,2,3.0,6.0,6.0,1.34865,5.832
+6,Small DINO and iBOT pilots,2,6.0,12.0,12.0,2.6973,11.664
+6,Downstream probes and tuning,6,0.5,3.0,3.0,0.67433,2.916
+6,D25 D50 and metric learning,6,0.75,4.5,4.5,1.01149,4.374
+7,OOD calibration ensemble inference,4,0.5,2.0,2.0,0.44955,1.944
+8,Export validation and benchmarking,1,0.5,0.5,0.5,0.11239,0.486
+9,U-Net pilot and variants,4,1.5,6.0,6.0,1.34865,5.832
+9,Instance segmentation and evaluation,2,1.5,3.0,3.0,0.67433,2.916

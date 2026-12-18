@@ -1,0 +1,26 @@
+[
+  {
+    "recipe": "P4-02",
+    "arch": "convnext_tiny",
+    "planned_weights": "ConvNeXt_Tiny_Weights.IMAGENET1K_V1",
+    "parameters": 27897797,
+    "random_cpu_replay": true,
+    "torchvision": "0.29.2+cpu"
+  },
+  {
+    "recipe": "P4-04",
+    "arch": "efficientnet_b0",
+    "planned_weights": "EfficientNet_B0_Weights.IMAGENET1K_V1",
+    "parameters": 4136929,
+    "random_cpu_replay": true,
+    "torchvision": "0.29.2+cpu"
+  },
+  {
+    "recipe": "P4-05",
+    "arch": "resnet50",
+    "planned_weights": "ResNet50_Weights.IMAGENET1K_V1",
+    "parameters": 23714981,
+    "random_cpu_replay": true,
+    "torchvision": "0.29.2+cpu"
+  }
+]

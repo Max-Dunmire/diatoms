@@ -1,0 +1,14 @@
+{
+  "python": "3.12.3",
+  "gpu": "NVIDIA RTX 2000 Ada Generation",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "torchvision": "0.23.0+cu128",
+  "numpy": "2.1.2",
+  "pandas": "2.2.3",
+  "opencv": "4.11.0",
+  "precision": "AMP fp16",
+  "parameters": 11228325,
+  "trainable": 11228325
+}

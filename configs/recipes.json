@@ -1,0 +1,14 @@
+{
+  "P2-00": {
+    "arch":"resnet18", "init":"scratch", "stem":"gray", "norm":"train",
+    "optimizer":"AdamW", "lr":0.001, "weight_decay":0.0001, "batch":256,
+    "epochs":12, "augment":"none", "loss":"ce", "freeze":false
+  },
+  "P2-01":{"epochs":30},
+  "P2-02":{"augment":"quarter"},
+  "P2-03":{"loss":"sqrt"},
+  "P2-04":{"stem":"rgb","norm":"imagenet"},
+  "P2-05a":{"stem":"rgb","norm":"imagenet","init":"imagenet","freeze":true},
+  "P2-05b":{"stem":"rgb","norm":"imagenet","init":"imagenet"},
+  "P2-06":{"stem":"rgb","norm":"imagenet","init":"imagenet","augment":"quarter"}
+}

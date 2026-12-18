@@ -1,0 +1,13 @@
+{
+  "seen": 302972,
+  "undecodable": 0,
+  "flat": 0,
+  "duplicate": 4,
+  "kept": 302968,
+  "sha256": "8c0eb02b432feac892c2797b927b5eccca3b617a22aafe67f586bbae65399ffa",
+  "size": 96,
+  "median_hw": [
+    84.0,
+    68.0
+  ]
+}

@@ -1,0 +1,9 @@
+query,truth,predicted,count,within_genus
+13145009,Achnanthidium jackii,Achnanthidium minutissimum,200,True
+12693593,Nitzschia soratensis,Nitzschia inconspicua,125,True
+12693405,Achnanthidium minutissimum,Achnanthidium jackii,89,True
+12983938,Cyclotella meduanae,Discostella pseudostelligera,68,False
+12993710,Planothidium frequentissimum,Planothidium lanceolatum,62,True
+13682757,Sellaphora crassulexigua,Sellaphora nigri,46,True
+13145111,Nitzschia inconspicua,Nitzschia soratensis,38,True
+12657952,Achnanthidium pyrenaicum,Achnanthidium minutissimum,36,True

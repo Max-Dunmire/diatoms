@@ -1,0 +1,22 @@
+{
+  "arch": "resnet18",
+  "init": "imagenet",
+  "stem": "rgb",
+  "norm": "imagenet",
+  "optimizer": "AdamW",
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "batch": 256,
+  "epochs": 12,
+  "augment": "quarter",
+  "loss": "ce",
+  "freeze": false,
+  "grouped_sha": "60a8eff0a3cecf887442f42264fa0a1b3cdc3d64a4a210bcd2d0d46f5502d599",
+  "recipe": "P3-06",
+  "seed": 42,
+  "code": {
+    "phase2.py": "cecb54180bc4769545a9ba5393946158c276da65d1883bf918dd058823e2250b",
+    "metrics.py": "85df963dbc5bf7e6f1415e503c5325e2c4bdb0af2c60d2c8a5005a1dff22e721",
+    "prepare.py": "e83d7c352edec783b31125bca509dad7c2c1d191555fa48604af30019405899f"
+  }
+}

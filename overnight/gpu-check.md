@@ -1,0 +1,1 @@
+Success — one idle Colab runtime found, unattended execution returned `Tesla T4`, and only the check session was closed.

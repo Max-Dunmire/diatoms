@@ -1,0 +1,1 @@
+Next run is P2-00 — implement the runner and reproduce ResNet-18. Colab MCP verified via `list_runtimes`. No files modified or runtimes created.

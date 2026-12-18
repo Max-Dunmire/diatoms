@@ -1,0 +1,13 @@
+annotation_id,species,parent,entropy,case,total,first,second,third,threshold
+13725385,Achnanthidium minutissimum,SFB21_Emscher_BRA-ob_20210518_Naphrax_NH4Cl,1.7266556330542648,"Known rejected, top 3 correct",3724,Achnanthidium minutissimum,Achnanthidium jackii,Achnanthidium eutrophilum,1.4530442048687957
+13145061,Fragilaria rinoi,SFB_Kinzig21_KIN4_20210324_Naphrax_NH4Cl,2.021348063545351,"Known rejected, top 3 correct",3724,Gomphonella olivacea,Fragilaria rinoi,Fragilaria deformis,1.4530442048687957
+13141442,Nitzschia soratensis,HF_Tisa_000381a_20210921_Naphrax_60EFI,2.3832456413769743,"Known rejected, top 3 correct",3724,Amphora pediculus,Nitzschia soratensis,Achnanthidium pyrenaicum,1.4530442048687957
+13985186,Discostella pseudostelligera,HF_Tisa_000431a_20220606_Naphrax_60x,0.9355625935469326,"Known accepted, top 3 wrong",224,Nitzschia soratensis,Nitzschia inconspicua,Achnanthidium straubianum,1.4530442048687957
+12872300,Amphora inariensis,HF_Sava_000346a_20210913_Naphrax_60EFI,1.1485735425261538,"Known accepted, top 3 wrong",224,Cyclotella meneghiniana (Stephanocyclus meneghiniana),Gomphonella olivacea,Rhoicosphenia abbreviata,1.4530442048687957
+14329567,Humidophila aerophila,TempDNA_Sauer-S3-Pool_20220902,1.3141114117796528,"Known accepted, top 3 wrong",224,Achnanthidium minutissimum,Achnanthidium atomoides,Achnanthidium jackii,1.4530442048687957
+13682798,Planothidium caputium,SFB_Kinzig22_BRA1_20220331_Nahphrax_NH4Cl,0.7453891832688367,"Unknown accepted, known genus",56,Planothidium lanceolatum,Planothidium frequentissimum,Gomphonema parvulum,1.4530442048687957
+13299156,Nitzschia intermedia,HF_Tisa_000381a_20210921_Naphrax_60EFI,0.9562311355860482,"Unknown accepted, known genus",56,Gyrosigma acuminatum,Ulnaria ulna,Nitzschia palea,1.4530442048687957
+13985662,Nitzschia acicularis,HF_Tisa_000431a_20220606_Naphrax_60x,1.2305698642312397,"Unknown accepted, known genus",56,Gyrosigma acuminatum,Nitzschia palea,Navicula lanceolata,1.4530442048687957
+14210837,Halamphora montana,TempDNA_Menne-M6-Pool_20220902,0.9417973318084318,"Unknown accepted, novel genus",16,Achnanthidium minutissimum,Achnanthidium jackii,Achnanthidium subatomus,1.4530442048687957
+15786969,Entomoneis paludosa,HF_Sava_000456a_20220613_60x,1.0271098174090894,"Unknown accepted, novel genus",16,Gyrosigma acuminatum,Ulnaria ulna,Nitzschia palea,1.4530442048687957
+13193509,Odontidium mesodon,SFB_Kinzig21_ORB2_20210328_Naphrax_NH4Cl,1.1836414208252195,"Unknown accepted, novel genus",16,Meridion circulare,Achnanthidium minutissimum,Humidophila contemnata,1.4530442048687957

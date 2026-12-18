@@ -1,0 +1,5 @@
+reserve,category,species,crops,shared_image,new,test,train,val
+development,known_genus,32,1785,1785,0,354,1023,408
+development,novel_genus,18,913,910,3,171,645,94
+final,known_genus,32,1604,1604,0,330,982,292
+final,novel_genus,13,509,509,0,123,289,97

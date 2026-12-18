@@ -1,0 +1,102 @@
+species,genus,type,prefix,review,training,validation
+Achnanthidium atomoides,Achnanthidium,6 - Monoraphid,Achnanthidium,False,434,12
+Achnanthidium delmontii,Achnanthidium,6 - Monoraphid,Achnanthidium,False,66,26
+Achnanthidium eutrophilum,Achnanthidium,6 - Monoraphid,Achnanthidium,False,109,17
+Achnanthidium jackii,Achnanthidium,6 - Monoraphid,Achnanthidium,False,1835,316
+Achnanthidium lineare,Achnanthidium,6 - Monoraphid,Achnanthidium,False,220,14
+Achnanthidium minutissimum,Achnanthidium,6 - Monoraphid,Achnanthidium,False,10147,2207
+Achnanthidium pyrenaicum,Achnanthidium,6 - Monoraphid,Achnanthidium,False,1024,260
+Achnanthidium rivulare,Achnanthidium,6 - Monoraphid,Achnanthidium,False,139,46
+Achnanthidium saprophilum,Achnanthidium,6 - Monoraphid,Achnanthidium,False,179,27
+Achnanthidium straubianum,Achnanthidium,6 - Monoraphid,Achnanthidium,False,98,34
+Achnanthidium subatomus,Achnanthidium,6 - Monoraphid,Achnanthidium,False,139,3
+Amphora inariensis,Amphora,5 - Asymmetric biraphid,Amphora,False,139,43
+Amphora indistincta,Amphora,5 - Asymmetric biraphid,Amphora,False,216,38
+Amphora pediculus,Amphora,5 - Asymmetric biraphid,Amphora,False,1666,363
+Aulacoseira granulata,Aulacoseira,1 - Centric,Aulacoseira,False,220,58
+Caloneis lancettula,Caloneis,4 - Symmetric biraphid,Caloneis,False,75,30
+Cocconeis pediculus,Cocconeis,6 - Monoraphid,Cocconeis,False,73,27
+Cocconeis placentula,Cocconeis,6 - Monoraphid,Cocconeis,False,891,515
+Conticribra weissflogii,Conticribra,1 - Centric,Conticribra,False,112,17
+Crenotia rumrichorum,Crenotia,6 - Monoraphid,Crenotia,False,253,161
+Cyclostephanos dubius,Cyclostephanos,1 - Centric,Cyclostephanos,False,79,1
+Cyclostephanos invisitatus,Cyclostephanos,1 - Centric,Cyclostephanos,False,118,38
+Cyclotella atomus,Cyclotella,1 - Centric,Cyclotella,False,161,67
+Cyclotella meduanae,Cyclotella,1 - Centric,Cyclotella,False,524,161
+Cyclotella meneghiniana (Stephanocyclus meneghiniana),Cyclotella,1 - Centric,Cyclotella,False,517,148
+Denticula tenuis,Denticula,7 - Nitzschioid,Denticula,False,533,3
+Diatoma moniliformis,Diatoma,2 - Araphid,Diatoma,False,44,16
+Diatoma tenuis,Diatoma,2 - Araphid,Diatoma,False,100,9
+Discostella pseudostelligera,Discostella,1 - Centric,Discostella,False,1926,742
+Encyonema minutum,Encyonema,5 - Asymmetric biraphid,Encyonema,False,119,11
+Encyonema silesiacum,Encyonema,5 - Asymmetric biraphid,Encyonema,False,104,17
+Encyonema ventricosum,Encyonema,5 - Asymmetric biraphid,Encyonema,False,84,10
+Encyonopsis minuta,Encyonopsis,5 - Asymmetric biraphid,Encyonopsis,False,85,2
+Fistulifera saprophila,Fistulifera,4 - Symmetric biraphid,Fistulifera,False,129,32
+Fragilaria deformis,Fragilaria,2 - Araphid,Fragilaria,False,226,88
+Fragilaria famelica,Fragilaria,2 - Araphid,Fragilaria,False,317,9
+Fragilaria rinoi,Fragilaria,2 - Araphid,Fragilaria,False,200,38
+Fragilaria vaucheriae,Fragilaria,2 - Araphid,Fragilaria,False,127,37
+Gomphonella olivacea,Gomphonella,5 - Asymmetric biraphid,Gomphonella,False,423,163
+Gomphonema calcifugum,Gomphonema,5 - Asymmetric biraphid,Gomphonema,False,106,2
+Gomphonema elegantissimum,Gomphonema,5 - Asymmetric biraphid,Gomphonema,False,87,16
+Gomphonema micropus,Gomphonema,5 - Asymmetric biraphid,Gomphonema,False,222,44
+Gomphonema minutum,Gomphonema,5 - Asymmetric biraphid,Gomphonema,False,86,10
+Gomphonema parvulum,Gomphonema,5 - Asymmetric biraphid,Gomphonema,False,337,53
+Gomphonema pumilum,Gomphonema,5 - Asymmetric biraphid,Gomphonema,False,103,42
+Gomphonema sp. 1,Gomphonema,5 - Asymmetric biraphid,Gomphonema,False,123,63
+Gyrosigma acuminatum,Gyrosigma,4 - Symmetric biraphid,Gyrosigma,False,344,86
+Humidophila aerophila,Humidophila,4 - Symmetric biraphid,Humidophila,False,126,10
+Humidophila contemnata,Humidophila,4 - Symmetric biraphid,Humidophila,False,253,36
+Humidophila contenta,Humidophila,4 - Symmetric biraphid,Humidophila,False,113,2
+Humidophila simplex,Humidophila,4 - Symmetric biraphid,Humidophila,False,89,9
+Luticola frequentissima,Luticola,4 - Symmetric biraphid,Luticola,False,170,253
+Mayamaea permitis,Mayamaea,4 - Symmetric biraphid,Mayamaea,False,328,35
+Melosira varians,Melosira,1 - Centric,Melosira,False,211,22
+Meridion circulare,Meridion,2 - Araphid,Meridion,False,202,58
+Navicula antonii,Navicula,4 - Symmetric biraphid,Navicula,False,122,48
+Navicula cryptocephala,Navicula,4 - Symmetric biraphid,Navicula,False,152,17
+Navicula cryptotenella,Navicula,4 - Symmetric biraphid,Navicula,False,264,113
+Navicula cryptotenelloides,Navicula,4 - Symmetric biraphid,Navicula,False,36,20
+Navicula erifuga,Navicula,4 - Symmetric biraphid,Navicula,False,77,6
+Navicula germainii,Navicula,4 - Symmetric biraphid,Navicula,False,359,92
+Navicula gregaria,Navicula,4 - Symmetric biraphid,Navicula,False,1496,368
+Navicula lanceolata,Navicula,4 - Symmetric biraphid,Navicula,False,1492,355
+Navicula metareichardtiana = reichardtiana,Navicula,4 - Symmetric biraphid,Navicula,False,152,22
+Navicula recens,Navicula,4 - Symmetric biraphid,Navicula,False,211,91
+Navicula rostellata,Navicula,4 - Symmetric biraphid,Navicula,False,171,19
+Navicula simulata,Navicula,4 - Symmetric biraphid,Navicula,False,79,22
+Navicula slesvicensis,Navicula,4 - Symmetric biraphid,Navicula,False,93,6
+Navicula tripunctata,Navicula,4 - Symmetric biraphid,Navicula,False,173,37
+Navicula upsaliensis,Navicula,4 - Symmetric biraphid,Navicula,False,82,17
+Navicula veneta,Navicula,4 - Symmetric biraphid,Navicula,False,428,47
+Navicymbula pusilla,Navicymbula,5 - Asymmetric biraphid,Navicymbula,False,104,1
+Nitzschia adamata,Nitzschia,7 - Nitzschioid,Nitzschia,False,102,1
+Nitzschia dissipata,Nitzschia,7 - Nitzschioid,Nitzschia,False,1264,395
+Nitzschia fonticola,Nitzschia,7 - Nitzschioid,Nitzschia,False,146,15
+Nitzschia frustulum,Nitzschia,7 - Nitzschioid,Nitzschia,False,88,43
+Nitzschia inconspicua,Nitzschia,7 - Nitzschioid,Nitzschia,False,958,57
+Nitzschia palea,Nitzschia,7 - Nitzschioid,Nitzschia,False,594,139
+Nitzschia sociabilis,Nitzschia,7 - Nitzschioid,Nitzschia,False,131,54
+Nitzschia soratensis,Nitzschia,7 - Nitzschioid,Nitzschia,False,1293,636
+Nitzschia supralitorea,Nitzschia,7 - Nitzschioid,Nitzschia,False,51,2
+Nitzschia vermicularis,Nitzschia,7 - Nitzschioid,Nitzschia,False,111,2
+Pantocksekiella ocellata,Pantocsekiella,1 - Centric,Pantocksekiella,True,78,3
+Planothidium frequentissimum,Planothidium,6 - Monoraphid,Planothidium,False,678,282
+Planothidium lanceolatum,Planothidium,6 - Monoraphid,Planothidium,False,833,435
+Reimeria sinuata,Reimeria,5 - Asymmetric biraphid,Reimeria,False,66,12
+Reimeria uniseriata,Reimeria,5 - Asymmetric biraphid,Reimeria,False,78,36
+Rhoicosphenia abbreviata,Rhoicosphenia,5 - Asymmetric biraphid,Rhoicosphenia,False,410,73
+Sellaphora crassulexigua,Sellaphora,4 - Symmetric biraphid,Sellaphora,False,47,75
+Sellaphora nigri,Sellaphora,4 - Symmetric biraphid,Sellaphora,False,407,247
+Sellaphora pupula,Sellaphora,4 - Symmetric biraphid,Sellaphora,False,119,32
+Sellaphora raederae,Sellaphora,4 - Symmetric biraphid,Sellaphora,False,46,41
+Sellaphora seminulum,Sellaphora,4 - Symmetric biraphid,Sellaphora,False,39,33
+Seminavis strigosa,Seminavis,5 - Asymmetric biraphid,Seminavis,False,239,5
+Stephanodiscus hantzschii,Stephanodiscus,1 - Centric,Stephanodiscus,False,57,23
+Stephanodiscus lacustris,Stephanodiscus,1 - Centric,Stephanodiscus,False,437,81
+Stephanodiscus parvus,Stephanodiscus,1 - Centric,Stephanodiscus,False,46,65
+Surirella brebissonii,Surirella,8 - Surirelloid,Surirella,False,524,77
+Surirella minuta,Surirella,8 - Surirelloid,Surirella,False,105,24
+Tabularia fasciculata,Tabularia,2 - Araphid,Tabularia,False,68,9
+Ulnaria ulna,Ulnaria,2 - Araphid,Ulnaria,False,95,30

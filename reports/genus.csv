@@ -1,0 +1,4 @@
+species,genus,split,0
+Pantocksekiella ocellata,Pantocsekiella,test,25
+Pantocksekiella ocellata,Pantocsekiella,train,73
+Pantocksekiella ocellata,Pantocsekiella,val,25

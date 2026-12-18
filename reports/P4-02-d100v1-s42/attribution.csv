@@ -1,0 +1,9 @@
+query,truth,predicted,pair_count,cam6_logit_drop,attention6_logit_drop,all_tiles_mean_drop,max_tile_drop,fraction_tiles_positive
+13145009,Achnanthidium jackii,Achnanthidium minutissimum,200,0.13111019,0.05768474,0.0766653,0.9734669,0.5833333333333334
+12693593,Nitzschia soratensis,Nitzschia inconspicua,125,1.0943538,0.9682307,0.34150755,3.0934381,0.5833333333333334
+12693405,Achnanthidium minutissimum,Achnanthidium jackii,89,0.18585475,0.03550021,-0.02933595,0.7514057,0.4444444444444444
+12983938,Cyclotella meduanae,Discostella pseudostelligera,68,0.5058597,0.083713055,0.042951927,1.685297,0.6111111111111112
+12993710,Planothidium frequentissimum,Planothidium lanceolatum,62,0.5099101,-0.23877303,0.09327955,2.3086433,0.5555555555555556
+13682757,Sellaphora crassulexigua,Sellaphora nigri,46,0.38758722,1.027462,0.23835833,2.2707138,0.3888888888888889
+13145111,Nitzschia inconspicua,Nitzschia soratensis,38,0.5123928,0.08996582,0.14557913,1.7331982,0.6944444444444444
+12657952,Achnanthidium pyrenaicum,Achnanthidium minutissimum,36,1.0030847,0.94475955,0.2513703,2.0549479,0.4444444444444444

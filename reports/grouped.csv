@@ -1,0 +1,5 @@
+split,rows,parents,species
+calibration,2751,12,87
+test,12736,60,100
+train,41352,181,101
+val,10755,48,101

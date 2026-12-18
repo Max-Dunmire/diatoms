@@ -1,0 +1,181 @@
+{
+  "sha256": {
+    "metadata.download": "7452e2ad0cbf1213c31e798d080fe9f5880898316bde9d3ca6200ddc06bfb439",
+    "sources.csv": "2da1150614df7c7afdc8ce279be439c5ea69f34f9e65823cbb62ffc1820878aa"
+  },
+  "rows": 890737,
+  "sources": 40,
+  "split": {
+    "train": 801663,
+    "val": 89074
+  },
+  "modalities": {
+    "fluorescence": 708527,
+    "confocal": 155892,
+    "fluorescence|brightfield": 15879,
+    "brightfield": 8851,
+    "light": 360,
+    "darkfield": 1048,
+    "super_resolution": 124,
+    "fluorescence|brightfield|darkfield": 56
+  },
+  "diatom_text_any_modality": 0,
+  "brightfield": [
+    {
+      "source": "bbbc010",
+      "catalog": "['brightfield', 'fluorescence']",
+      "train_idx": 83,
+      "total": 92,
+      "train": 83,
+      "crop": 0,
+      "pure_train": 83,
+      "cell_type_train": 0
+    },
+    {
+      "source": "bbbc011",
+      "catalog": "brightfield",
+      "train_idx": 50,
+      "total": 200,
+      "train": 178,
+      "crop": 200,
+      "pure_train": 178,
+      "cell_type_train": 0
+    },
+    {
+      "source": "bbbc012",
+      "catalog": "['brightfield', 'fluorescence']",
+      "train_idx": 120,
+      "total": 432,
+      "train": 386,
+      "crop": 432,
+      "pure_train": 386,
+      "cell_type_train": 0
+    },
+    {
+      "source": "bbbc038",
+      "catalog": "brightfield/fluorescence",
+      "train_idx": 18,
+      "total": 23,
+      "train": 18,
+      "crop": 6,
+      "pure_train": 0,
+      "cell_type_train": 0
+    },
+    {
+      "source": "bbbc041",
+      "catalog": "brightfield",
+      "train_idx": 2654,
+      "total": 3255,
+      "train": 2921,
+      "crop": 665,
+      "pure_train": 2921,
+      "cell_type_train": 2850
+    },
+    {
+      "source": "bbbc045",
+      "catalog": "['fluorescence', 'brightfield', 'darkfield']",
+      "train_idx": 50,
+      "total": 56,
+      "train": 50,
+      "crop": 49,
+      "pure_train": 0,
+      "cell_type_train": 49
+    },
+    {
+      "source": "bbbc048",
+      "catalog": "['fluorescence', 'brightfield', 'darkfield']",
+      "train_idx": 932,
+      "total": 1032,
+      "train": 932,
+      "crop": 0,
+      "pure_train": 0,
+      "cell_type_train": 285
+    },
+    {
+      "source": "idr0003",
+      "catalog": "['fluorescence', 'brightfield']",
+      "train_idx": 525,
+      "total": 616,
+      "train": 546,
+      "crop": 616,
+      "pure_train": 546,
+      "cell_type_train": 272
+    },
+    {
+      "source": "idr0037",
+      "catalog": "['fluorescence', 'brightfield']",
+      "train_idx": 114,
+      "total": 178,
+      "train": 158,
+      "crop": 178,
+      "pure_train": 158,
+      "cell_type_train": 157
+    },
+    {
+      "source": "idr0067",
+      "catalog": "['fluorescence', 'brightfield', 'em']",
+      "train_idx": 31,
+      "total": 36,
+      "train": 32,
+      "crop": 36,
+      "pure_train": 32,
+      "cell_type_train": 0
+    },
+    {
+      "source": "kag_hpa",
+      "catalog": "confocal",
+      "train_idx": 6874,
+      "total": 10839,
+      "train": 9716,
+      "crop": 10105,
+      "pure_train": 0,
+      "cell_type_train": 0
+    },
+    {
+      "source": "kag_hpa_single",
+      "catalog": "confocal",
+      "train_idx": 3722,
+      "total": 5017,
+      "train": 4561,
+      "crop": 4344,
+      "pure_train": 0,
+      "cell_type_train": 0
+    },
+    {
+      "source": "kag_leukemia",
+      "catalog": "brightfield",
+      "train_idx": 2715,
+      "total": 3010,
+      "train": 2715,
+      "crop": 1615,
+      "pure_train": 2715,
+      "cell_type_train": 902
+    }
+  ],
+  "columns": [
+    "database",
+    "name",
+    "organism",
+    "cell_type",
+    "cell_visible",
+    "phenotype",
+    "channels",
+    "microscopy",
+    "dir_name",
+    "path",
+    "filename",
+    "gene",
+    "sirna",
+    "compound",
+    "idx",
+    "crop",
+    "scaling",
+    "x_min",
+    "x_max",
+    "y_min",
+    "y_max",
+    "label",
+    "category",
+    "dset"
+  ]
+}

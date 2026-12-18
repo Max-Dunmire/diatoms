@@ -1,0 +1,26 @@
+test_temperature (test_calibration.Check.test_temperature) ... ok
+test_unknown (test_calibration.Check.test_unknown) ... ok
+test_disjoint (test_fewshot.Episodes.test_disjoint) ... ok
+test_rank (test_fewshot.Episodes.test_rank) ... ok
+test_frozen (test_partitions.Protocol.test_frozen) ... ok
+test_missing_prediction (test_phase2.Checks.test_missing_prediction) ... ok
+test_padding (test_phase2.Checks.test_padding) ... ok
+test_export_corruption (test_phase2.Runner.test_export_corruption) ... ok
+test_manifest (test_phase2.Runner.test_manifest) ... ok
+test_pairing (test_phase2.Runner.test_pairing) ... ok
+test_recipes (test_phase2.Runner.test_recipes) ... ok
+test_reload_and_rng (test_phase2.Runner.test_reload_and_rng) ... ok
+test_invalid (test_preview.InputChecks.test_invalid) ... ok
+test_patch (test_preview.InputChecks.test_patch) ... ok
+test_valid (test_preview.InputChecks.test_valid) ... ok
+test_replay (test_probe.Probe.test_replay) ... ok
+test_group_calibration (test_shift.Shift.test_group_calibration) ... ok
+test_resampling (test_shift.Shift.test_resampling) ... ok
+test_votes (test_shift.Shift.test_votes) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 5.723s
+
+OK
+/tmp/tmpyeh2bikh/example.tar de74854add50deeca9b2c1e3ddc6ee397176e956e1fbb649868685dfceb0a07f
+Verified 1 files

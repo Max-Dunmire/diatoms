@@ -1,0 +1,8 @@
+{
+  "sha256": "a7e16cfa65dfc1238fc1258d4f6a83bfa81046482ad598b8ed74f7eae44ba589",
+  "epoch": 12,
+  "max_gpu_gap": 0.005841255187988281,
+  "gpu_mismatches": 48,
+  "gpu_top3_matches": 16,
+  "max_cpu_gap": 7.62939453125e-06
+}

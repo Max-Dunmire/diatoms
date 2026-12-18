@@ -1,0 +1,11 @@
+{
+  "phase2.py": "7f079043da37c1a12212ebde7b5a8e9bdb89f54ddce29797d879b1d5573d49a2",
+  "ssl_pilot.py": "197bf334027bbf000676476bb5843fa753409f709665c54291372edad942e6ff",
+  "metrics.py": "85df963dbc5bf7e6f1415e503c5325e2c4bdb0af2c60d2c8a5005a1dff22e721",
+  "prepare.py": "e83d7c352edec783b31125bca509dad7c2c1d191555fa48604af30019405899f",
+  "configs/recipes.json": "f9a9a56e3a79229686173b451e1e72fe57e8da0eeaa2d7209b523f5b0363d3f5",
+  "unlabeled.npy": "d4d56c7ac59c5567486eb05166b1c328b0c15d9caf7ce12f9e316f3dded5f964",
+  "downstream.npy": "2a4e9769bcf74864c8061d200383d7f4f514daafbc789c7fd123018344d425fc",
+  "downstream.csv.gz": "f0b1252ebab48c7d98edebbd0d89300d3f7e68ab4404ee25c0adc44c7550b304",
+  "downstream.json": "0b8a7eb8711a5270c497e10d19e9f1bca3da98a8febd7787f3db658d1df3a28f"
+}

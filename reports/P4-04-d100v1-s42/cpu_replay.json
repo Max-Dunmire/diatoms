@@ -1,0 +1,8 @@
+{
+  "sha256": "dc951c1012a1cada0f0e9a400d1875e63464cd52268e04d35640e89e4e56b1b4",
+  "epoch": 12,
+  "max_gpu_gap": 0.019910335540771484,
+  "gpu_mismatches": 228,
+  "gpu_top3_matches": 16,
+  "reference_source": "local CPU; cross-checked against fixed GPU logits"
+}

@@ -1,0 +1,6 @@
+{
+  "model": "P4-02-d100v1-s42",
+  "branch": "ConvNeXt-Tiny only; not the fused preview",
+  "queries": 8,
+  "caveat": "Validation-selected errors. Grad-CAM, DINO attention, and occlusion are exploratory and are not evidence of causal feature reliance."
+}

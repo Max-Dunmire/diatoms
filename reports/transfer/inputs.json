@@ -1,0 +1,17 @@
+{
+  "train": 41352,
+  "train_parents": 181,
+  "labeled": 4137,
+  "val": 10755,
+  "val_parents": 48,
+  "additional_unlabeled": 37215,
+  "negative_pair_same_species": 0.07536532288057153,
+  "expected_same_species_per_255": 19.21815733454574,
+  "supervised_ids_sha": "ac3cb85a65bdbec1e7668ff97981c5d63706db9e729f2f54f8e6fe94be626e06",
+  "unlabeled_sha": "d4d56c7ac59c5567486eb05166b1c328b0c15d9caf7ce12f9e316f3dded5f964",
+  "downstream_sha": "2a4e9769bcf74864c8061d200383d7f4f514daafbc789c7fd123018344d425fc",
+  "metadata_sha": "0b8a7eb8711a5270c497e10d19e9f1bca3da98a8febd7787f3db658d1df3a28f",
+  "labeled_manifest_sha": "f0b1252ebab48c7d98edebbd0d89300d3f7e68ab4404ee25c0adc44c7550b304",
+  "source_sha": "81a862ea1dc04b6b8f22a084d29fe8b94ca89ab38d27141147aaf2e49d2428f4",
+  "original_curve_sha": "6411b23f798ab218ede43573b2a7ca95488ef3b26da122273b8d786304615841"
+}

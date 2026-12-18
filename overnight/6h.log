@@ -1,0 +1,2370 @@
+Reading additional input from stdin. Close stdin to start the turn.
+OpenAI Codex v0.178.0
+--------
+workdir: /home/max/Projects/diatoms
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a27f50-7862-7672-8640-2d9e4d2bf0f5
+--------
+user
+The user expanded the overnight scope to the entire diatom implementation plan. Read PLAN.md, overnight/STATUS.md and saved run records. Continue from the earliest unfinished actionable work, including P2-00. Keep working across phase boundaries without waiting for another wakeup. After Phase 2 proceed directly to Phase 3, Phase 4 and onward through the plan. Prioritize the core path and evidence-driven extensions. Respect prerequisites and optional phase conditions. If blocked on one task, record it, leave it unchecked, and make independent progress in later phases including implementation, tests and analysis. Revisit blockers when feasible. Do not claim unverified results, tune on test data or start unrelated work.
+
+Check for existing active workers, Colab sessions and artifacts before starting. Reuse the available free Colab T4 for training. Monitor or resume existing jobs, one training run at a time. Preserve unrelated sessions and user work. No paid resources, external sharing, commits or changes to scheduling. Keep credentials and runtime connection details out of logs and files. Restrict network use to project data, dependencies, pretrained weights and Colab. Respect approval decisions. If execution is unavailable, prepare reproducible runs and advance independent parts of the plan.
+
+Checkpoint frequently, export to the workspace, verify results and update PLAN.md and overnight/STATUS.md after each milestone with run IDs, evidence, blockers and exact resume steps. Do not rely on temporary runtime state. If overnight/STOP appears, checkpoint and exit. Only create overnight/PLAN_COMPLETE when the entire applicable plan has been completed and verified. The old overnight/COMPLETE marker covered Phase 2 alone. Finish with a concise summary of results and remaining work in overnight/STATUS.md. Current slot: 6h. The 8h slot is the last scheduled wakeup.
+2026-12-16T14:45:10.908124Z  WARN codex_mcp_startup: MCP server unavailable server_name="colab" reason="startup still pending; omitted from this turn"
+codex
+I’ll check the plan, saved runs, active workers, and Colab state before starting any training. I’ll use the skynet-research skill for the project’s research workflow.
+exec
+/bin/bash -lc "ls; ls overnight; git status --short | head -60; ps -eo pid,comm | grep -E 'python|colab|codex'; cat /home/max/.codex/skills/skynet-research/SKILL.md | head -90; wc -l PLAN.md overnight/STATUS.md; tail -45 overnight/STATUS.md" in /home/max/Projects/diatoms
+ succeeded in 0ms:
+MODEL_CARD.md
+PHASE2.md
+PLAN.md
+README.md
+RESUME.md
+__pycache__
+angles.py
+assistant.py
+audit_views.py
+bundle.py
+calibration.py
+compare.py
+confidence.py
+configs
+counts.csv
+cuda_order.py
+data
+efficiency.py
+errors.py
+frozen.py
+grouped.py
+inspect_data.py
+manifests
+metrics.py
+overlaps.py
+overnight
+package_preview.py
+padding_audit.py
+partitions.py
+phase1.ipynb
+phase1.py
+phase2.py
+plot_confidence.py
+prepare.py
+preview.py
+probe.py
+reports
+representation.py
+results.json
+retrieval.py
+review.py
+runs
+shift.py
+tests
+unknowns.py
+verify_preview.py
+6h.log
+6h.md
+STATUS.md
+check.log
+check.md
+continue.log
+continue.md
+gpu-check.md
+lock
+run.sh
+start.log
+start.md
+task.md
+fatal: not a git repository (or any of the parent directories): .git
+      1 codex
+---
+name: skynet-research
+description: Plan, run, and reproduce research experiments under Max's ~/Projects on Skynet. Use for local CPU pilots, Google Colab GPU runs, checkpoints, analysis, and research handoffs.
+---
+
+Start from the requested project under `~/Projects` and read its local
+instructions, README, and recent experiment log. Reuse existing environments,
+entry points, evaluation splits, and artifact conventions. Skynet is the
+source of truth for code and results. Use it for preprocessing, small pilot
+runs, and analysis.
+
+For GPU work use [the Colab workflow](references/colab.md). Verify that the
+account and accelerator are eligible before moving inputs or allocating
+compute. Transfer the smallest set of authorized code and data the run
+needs. Keep private, restricted, and credential-bearing files local unless
+Max has authorized that specific transfer and the project's terms permit it.
+
+Start with a short run to verify that GPU use, metrics, checkpoints, and
+artifact download work before scaling. Keep the run command, revision,
+configuration, seeds, hardware, metrics, and output locations with the project.
+Record failed or incomplete runs separately from measured results. Use
+`skynet-website` when Max asks to take results to the website or another
+Skynet service.
+  485 PLAN.md
+  120 overnight/STATUS.md
+  605 total
+
+#### P2-06-d100v1-s44 · verified
+Epoch 12/12, validation macro F1 62.56%, top 1 76.68%, top 3 93.81%, rare recall 53.23%. Δ vs P2-05b +7.59 pp. T4 189.1 s across epochs, peak 1353538560 bytes, 3.25 ms per image. See runs/P2-06-d100v1-s44/validation.json and reports/comparison.md. Paired repeats per PHASE2.md.
+
+#### P2 verified · P3-00 and P3-06 next
+All 15 runs exported with checksums and fresh-process reload. python3 compare.py recomputed official validation scores from logits. See reports/comparison.md. Across seeds 42–44 P2-06 averaged 62.67% ± 0.11 pp, P2-05b 54.47% ± 0.60, reference 45.09% ± 0.40. Paired gain vs reference 17.58 ± 0.51 pp. Retrain P3-00 then P3-06 with seed 42 per grouped.py instructions above. No test inference.
+
+Per-epoch export SHA-256 records moved to reports/exports.md.
+
+#### P3-00-d100v1-s42 verified · P3-06-d100v1-s42 paused at 1/12
+Free T4 disconnected before epoch 2 export, replacement standard T4 failed precondition. First P3-00 epoch transfer retried and passed. P3-00 epoch 12 grouped validation macro F1 28.95%, top 3 82.31%, balanced accuracy 31.35%. Group mix differs from official. See runs/P3-00-d100v1-s42/validation.json. Resume after checking STOP, workers, artifacts, sessions and free quota. Restore PHASE2.md files plus grouped.py, manifests/parent-train-v1.{csv.gz,json}, verified runs/P3-06-d100v1-s42 and runs/P2-00-d100v1-s42/smoke. Check python3 bundle.py runs/P3-06-d100v1-s42 --check and python3 grouped.py verify --recipe P3-06. Run python3 grouped.py train --recipe P3-06 --through 2, export each epoch through 12 using grouped.py for verify, then python3 grouped.py validate --recipe P3-06 and export. Run python3 shift.py locally. No winner grouped score yet. Final best and last states retained for all completed runs, temporary Phase 2 staging checkpoints cleared after hash checks.
+P4-01 frozen inference in progress locally. Resume with HF_HOME=$PWD/data/huggingface HF_HUB_OFFLINE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=3 python3 frozen.py using transformers==4.57.3 and cached weights. Omit offline flag only if pinned weights missing.
+
+#### P3-00-d100v1-s42 · source error screen
+Run python3 errors.py runs/P3-00-d100v1-s42. Grouped reference validation had no same-image overlaps with train. Top 3 is 40.87% on 624 crops with fewer than 100 training examples per class vs 90.39% on 8,357 common crops. Review 204/316 A. jackii classified as A. minutissimum and 97/253 Luticola frequentissima classified as Cocconeis placentula. Class mix differs. Prioritize rare-species retrieval over more capacity. See reports/P3-00-d100v1-s42. P4-01 cache key 31d3777a3ee46da05fbf5eea2de0e1a705a76d7dcaff490a7469308b519e7eb0. Once complete run python3 retrieval.py data/features/KEY. On free T4 after P3-06 use python3 probe.py data/features/KEY cls linear --through 1, increment through 12 with exports, then mlp. Probe unverified.
+
+#### P4-01 / P7 / P8 preparation
+Free T4 precondition still failed at 13:20 UTC. Frozen CPU extraction live at 57/103 shards. Check reports/frozen.log before resuming. Tests for calibration.py cover synthetic temperature, ties, AUROC and selective risk. No fitted temperature, decision threshold or unknown performance. MODEL_CARD.md and preview.py prepared for local demo after training shards finish. Keep guides and external evaluation pending.
+
+#### P8-preview · grouped training index verified
+data/preview-p300.html generated locally from grouped validation ID 14924593. Verified five cards, all 101 supported labels, six embedded images and no external URLs. All five retrieved IDs were grouped training crops, one per label. A. jackii ranked first on this single example. No browser or device validation. See MODEL_CARD.md for usage, limitations and the local-only requirement. Offline preview contains UDE images, keep private. No guide links verified under the network restriction.
+
+#### P4-01-frozen / P6-A-centroid · verified grouped validation
+103/103 shards verified by sha256sum -c reports/features.sha256. 41,352 grouped train and 10,755 validation IDs only. python3 retrieval.py data/features/* and python3 efficiency.py data/features/* generated comparison.csv and nested.csv under reports/P4-01/31d3777a3ee46da05fbf5eea2de0e1a705a76d7dcaff490a7469308b519e7eb0. CLS k=5 led macro F1 at 32.46%, top 3 79.65%, rare recall 19.98%. Patch mean k=5 19.79%, excluding fully padded patches 21.19%. Votes tie by closest appearance, unvoted labels ordered by centroid. Source exclusion automatic. CLS centroid F1 23.63% at 4,137 labels vs 24.05% at 41,352. Single subset seed. No head training or unlabeled local pretraining.
+python3 review.py data/features/* checked training references. See reports/P3-00-d100v1-s42/review.md. Paired k5 vs reference +3.51 pp macro F1 (95% parent bootstrap +1.09 to +5.13), top 3 −2.66 pp (−5.11 to +0.59). Bootstrap evaluates present classes in 5,000 draws of 48 parents. Exploratory after selecting k on validation. T4 still unavailable. Next resume P3-06 at 2 and then frozen linear and MLP probes.
+
+#### P7-reference · exploratory development only
+HF_HOME=$PWD/data/huggingface HF_HUB_OFFLINE=1 OMP_NUM_THREADS=3 python3 confidence.py runs/P3-00-d100v1-s42 data/features/* then python3 plot_confidence.py reports/P3-00-d100v1-s42/confidence. Grouped reference CPU FP32 inference. Temperature 1.38997 on 2,751 separate calibration crops. On validation NLL 1.4087 → 1.3627, Brier 0.5246 → 0.5182 and ECE 7.98% → 4.39% (15 equal bins). See confidence/results.json, curves.png and score tables. Of D25 development species on validation parents, 309 crops in known genera (2.79% prevalence) and 87 in unfamiliar genera (0.80%). 1 − max probability AUROC 0.701/0.681, CLS distance 0.589/0.768. Low average precision. No final unknowns used. No chosen threshold or external claims. New microscopes and unusable examples unavailable. Keep all predictions under review. P5-A angle diagnostic on official validation underway, motivated by orientation differences in gallery and P2-02 gain.
+
+#### P8-review-v1-P3-00-d100v1-s42 · local candidate
+data/review-v1-P3-00-d100v1-s42/SHA256 digest 4c2b4ec95f600507e50b2cb339e6cbb4425aef723726f50fc41cd4e32c475217. OMP_NUM_THREADS=1 python3 verify_preview.py data/review-v1-P3-00-d100v1-s42 checked 13 files and identical shortlist outputs from fresh processes on grouped validation IDs 14924593, 14870998 and 14206558. Rebuild only in a fresh location with package_preview.py runs/P3-00-d100v1-s42 data/features/KEY. Contains provisional calibration, taxonomy fields and always-review mode, no accepted risk target or numeric rejection threshold. Retrieval depends on local project archive, manifests, cached weights and feature shards. Target device and independent use study pending.
+
+#### P3 padding / P5-A / P6-B diagnostics
+python3 padding_audit.py found 10,754/10,755 validation crops with matching training padding geometry. Ranking by training counts at the same fitted dimensions reached 26.13% top 1 vs 20.52% using global counts. Padding carries label information but this does not show model reliance. See reports/padding.json.
+OMP_NUM_THREADS=3 python3 angles.py evaluated two saved models on the same 1,024 official validation crops, sample seed 42. See reports/angles.csv. Across exact quarter turns P2-00 worst top 1 was 62.11%, P2-02 69.24%. At 90° the prediction changed for 29.39% vs 9.86%. Worst off-axis scores were 33.01% and 39.45%. Shrinking alone to fit the diagonal gave 37.60% and 45.31%, so interpolation and size confound off-axis sensitivity. Four-view averaging cost about 4× CPU inference time. Top 1 moved from 66.31% to 68.36% for the control and stayed 71.09% for P2-02. No evidence to adopt four views for the augmented recipe.
+python3 representation.py data/features/KEY saved pca.png, pca.npz and pca.json beside comparison.csv. Training-only CLS covariance effective rank 63.15. First two axes explain 24.96%. Validation retrieval hit 55.55% species at 1 and 80.49% at 5, genus at 1 was 74.38%. This measures neighbor hits, separate from k-neighbor voting.
+
+## Current handoff · 2026-12-16 13:59 UTC
+
+**Next run is P3-06-d100v1-s42 epoch 2.** The free T4 disconnected after the epoch 1 export. No remaining runtime was listed. Free replacement requests returned a failed precondition, most recently at 13:58 UTC. After checking STOP, workers, artifacts and sessions, restore the verified epoch 1 checkpoint on a free standard T4 and run `python3 grouped.py train --recipe P3-06 --through 2`. Follow RESUME.md through epoch 12, validate, compare by parent, then run P4-01 CLS linear and MLP probes. No training job left running.
+
+- Phase 2 complete. P2-06 ImageNet fine-tuning plus quarter turns averaged 62.67% official validation macro F1 across seeds 42–44. Paired gain over the matched reference was 17.58 ± 0.51 pp. See reports/comparison.md.
+- Grouped validation reference 28.95% macro F1, 82.31% top 3. DINOv2 CLS five-neighbor voting 32.46%, 79.65%. The grouped winner remains unscored. Source mix and training size differ across protocols.
+- Local preview at data/preview-p300.html uses the grouped reference with mandatory review. See MODEL_CARD.md. Exploratory calibration, retrieval, error review, angle and label-efficiency analyses are saved. No external validation, approved threshold, verified guide links or target-device study. Phase 9 lacks a trigger.
+- 16 unit tests passed in reports/tests.log. All 16 completed run inventories, interrupted checkpoint, 103 feature shards and review bundle verified. No new test-set scoring, paid resources, sharing, commits or scheduling changes. Plan incomplete.
+
+exec
+/bin/bash -lc "cat RESUME.md /home/max/.codex/skills/skynet-research/references/colab.md; head -25 README.md; grep -E '"'^#|'"\\[ \\]' PLAN.md; ls runs; head -12 overnight/STATUS.md" in /home/max/Projects/diatoms
+ succeeded in 0ms:
+# Resume the grouped comparison
+
+1. Check overnight/STOP, active workers, session inventory, GPU use, and all local and runtime runs. Preserve unrelated kernels. Reuse an idle free standard Colab T4 only. Run one training process at a time. A free subscription or eligible spec does not guarantee capacity.
+2. In the project root verify the saved state with the following commands. If a newer verified export exists, prefer it and advance from its history.
+
+```bash
+python3 bundle.py runs/P3-06-d100v1-s42 --check
+python3 grouped.py verify --recipe P3-06
+python3 -m unittest discover -s tests -v
+sha256sum -c reports/features.sha256
+```
+
+3. In a fresh Colab workspace copy phase2.py, grouped.py, metrics.py, prepare.py, bundle.py, configs/recipes.json, manifests/parent-train-v1.csv.gz, manifests/parent-train-v1.json, data/d100-v1-96.npy, runs/P2-00-d100v1-s42/smoke/ and runs/P3-06-d100v1-s42/. Keep paths relative to the root. Use authenticated Colab file transfer in memory and chunks below 50 MB. Never print connection details. Compare hashes before extraction. Use the existing grouped metadata and preserve the exact source files. A verified checkpoint avoids a new pretrained download.
+4. Repeat the first two checks there. With history length 1, run `python3 grouped.py train --recipe P3-06 --through 2`. Follow the export procedure in PHASE2.md with the grouped run ID, using grouped.py for verification. Increment the absolute target by one after each verified export through 12. Check local STOP before each command. On transfer failure re-export the same state before advancing.
+5. Run `python3 grouped.py validate --recipe P3-06`, export and verify. Locally run `python3 shift.py`, `python3 errors.py runs/P3-06-d100v1-s42` and `python3 review.py data/features/31d3777a3ee46da05fbf5eea2de0e1a705a76d7dcaff490a7469308b519e7eb0`. The bootstrap counts labels present in each resample. Keep grouped and official scores separate.
+6. Next copy probe.py, retrieval.py, frozen.py, prepare.py, metrics.py, manifests/d100-v1.csv.gz, both parent-train-v1 files, reports/features.sha256 and the exact data/features directory to the free T4. Verify the feature checksums. Run `python3 probe.py data/features/31d3777a3ee46da05fbf5eea2de0e1a705a76d7dcaff490a7469308b519e7eb0 cls linear --through 1` then advance one epoch at a time to 12. Export runs/P4-01-cls-linear-s42 after every step with SHA-256 and verify on both machines. The Phase 2 bundler expects a separate best.pt and does not apply to probes. Probe last.pt includes its best head, standardization statistics and optimizer state. Repeating the current --through value verifies the saved best logits without an update. Repeat with mlp. Record validation and compute cost before any additional architecture study.
+7. For the selected grouped classifier, rerun confidence.py using its own weights and the fixed calibration partition. Keep the D25 final reserve and grouped test sealed. The review-only preview and provisional reference temperature are specific to P3-00. A validated threshold, real-device trial, permission to use external examples and verified guide links are outstanding.
+
+Use the project environment with Python 3.11+, NumPy 2+, pandas, OpenCV, Pillow, torch, torchvision, matplotlib and transformers 4.57.3. The local environment used /tmp/diaenv/bin/python. All source, manifests, model states, validation logits and cached vectors needed for resumption are in the workspace.
+# Colab on Skynet
+
+Use Google's [Colab MCP endpoint](https://developers.google.com/colab/api/reference/mcp).
+The launcher configures it for that Codex process. It uses the Google Cloud
+CLI under `~/.local/opt/google-cloud-sdk` and separate user OAuth credentials
+under `~/.config/skynet-colab`.
+
+## One-time account setup
+
+1. Select a Google Cloud project you own or can administer. In the project's
+   [API Library](https://console.cloud.google.com/apis/library/colaboratory.googleapis.com),
+   enable the Colab API. Use the same Google account that has the AI Pro
+   benefit. Check [Google's MCP project requirements](https://docs.cloud.google.com/mcp/enable-disable-mcp-servers)
+   if the service requires a billing-enabled project. Stop for Max's decision
+   if setup requires enabling billing or purchasing compute.
+2. In [Google Auth Platform](https://console.cloud.google.com/auth/clients) for
+   that project, configure the consent screen and create a **Desktop app**
+   OAuth client. Add the Colab account as a test user if Google's consent
+   screen requires it. Download the client JSON and keep it outside the
+   research repository.
+3. From Skynet, run the command below and complete Google consent as the
+   Colab account. With a local browser, omit `--no-browser`. On a headless SSH
+   session, the remote-bootstrap flow requires gcloud on the device with the
+   browser. Follow the instructions printed by gcloud on that device.
+
+   ```bash
+   CLOUDSDK_CONFIG="$HOME/.config/skynet-colab" \
+     "$HOME/.local/opt/google-cloud-sdk/bin/gcloud" auth application-default login \
+     --client-id-file=/path/to/oauth-client.json \
+     --scopes=https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/colaboratory \
+     --disable-quota-project --no-browser
+   ```
+
+4. Run `~/.local/bin/skynet-colab --check CLOUD_PROJECT_ID` to check the actual
+   subscription without creating a runtime. Then run
+   `~/.local/bin/skynet-colab CLOUD_PROJECT_ID ~/Projects/PROJECT`.
+   Use Colab's `get_subscription` and `list_runtime_specs` to verify the MCP
+   connection and accelerator eligibility. The browser benefit and API
+   availability must be checked on the account. If the API route is
+   unavailable, prepare a browser-run notebook or documented run command and
+   pull the artifacts back after the run.
+
+## Running experiments
+
+Reuse an eligible runtime when appropriate and create a fresh session for
+each independent experiment. Use a small eligible GPU for the pilot. Keep
+one run active initially and respect the user's compute budget. Copy metrics
+and checkpoints back to the project using the authenticated runtime file
+endpoints from Google's MCP reference. Avoid dumping credentials, runtime
+proxy tokens, or large file contents into conversation output. On a transient
+execution timeout, reattach with the same session and execution ID. Close
+only sessions you opened after artifacts are local. Report any remaining
+runtime so the owner can disconnect it. The launcher excludes runtime
+deletion because it destroys all files and sessions on that runtime.
+# D100 baselines
+
+Run phase1.ipynb on a fresh Colab T4 or use %run phase1.py. The notebook includes an export cell. The original archive and weights are temporary Colab files in /content/diatoms_phase1. Local results.json includes validation curves and test scores as fractions.
+
+[Kaggle UDE Diatoms in the Wild 2024](https://www.kaggle.com/datasets/michaelkloster/ude-diatoms-in-the-wild-2024) downloaded as 4,968,458,460 bytes. D100 entries total 1,522,402,325 bytes. All 67,594 grayscale images decoded. No repeated filenames or identical decoded images. See counts.csv for the 101 species. All 300 test source image IDs also occur in training. Evaluate separately on new slides before deployment.
+
+Official split with 40,526 train, 13,531 validation and 13,537 test images. Aspect-preserving 96×96 resize with mean padding and training-set normalization. Random initialization, seed 42, no augmentation, unweighted cross-entropy, AdamW at 0.001 with cosine decay, batch 256, mixed precision, 12 epochs. ResNet-18 uses a grayscale 3×3 stem without initial max pooling. Selected by validation macro F1.
+
+| Model | Epoch | Test accuracy | Top 3 | Macro F1 |
+|---|---:|---:|---:|---:|
+| MLP | 11 | 31.14% | 50.32% | 6.71% |
+| CNN | 12 | 60.32% | 81.66% | 32.66% |
+| ResNet-18 | 12 | 67.85% | 87.84% | 47.33% |
+# Diatom identification · Implementation and experiment plan
+## Roadmap
+## Scientific questions
+## Phase 1 · Completed baseline
+### Data and scope
+### Reference recipe and results
+## Phase 2 · Reproducible training and first ablations
+### P2-00 · Implement the runner and reproduce ResNet-18
+### P2-01 through P2-06 · Run in order
+### Metrics for every candidate
+## Phase 3 · Source shift and error analysis
+- [ ] Retrain the reference and Phase 2 winner from their original initializations on the grouped training set. Refit normalization and class weights. Keep held-out images out of feature learning, including unlabeled pretraining.
+- [ ] Compare the two models on the same supported species. Report uncertainty by resampling source groups together. Differences between official and grouped scores also reflect changes in class mix and training size.
+- [ ] Reserve a separate, expert-labeled set from the intended microscope if available. Record calibration, preparation, magnification, focus and cropping method. Keep a final external set untouched by tuning.
+### Error review
+## Phase 4 · Architecture and representation comparison
+### P4-01 · Frozen feature workflow
+- [ ] Compare cosine nearest centroid, k-nearest neighbors with k in {1, 5, 15}, logistic regression and a shallow MLP. Fit scaling and any dimensionality reduction on training features.
+### Attention and fine-tuning extensions
+- [ ] Compare patch sizes 8, 16 and 32 using compatible checkpoints or controlled scratch models. At 224 pixels these yield 784, 196 and 49 image tokens respectively. Record memory use and throughput.
+- [ ] Test CLS versus mean pooling, learned versus sinusoidal position encodings, then attention head count at fixed embedding width. Change one factor per comparison.
+- [ ] For LoRA, start on query and value projections. Record rank, scale, target layers and trainable parameter fraction. Measure optimizer memory and compare with training just the head.
+- [ ] If a model exceeds T4 memory, use mixed precision, smaller microbatches and accumulation. Record BatchNorm behavior since accumulation does not reproduce large-batch statistics.
+## Phase 5 · Diatom morphology and inductive biases
+### P5-A · Augmentation and rotation symmetry
+- [ ] Compare a plain CNN, the same CNN with rotations, and a [group-equivariant CNN](https://arxiv.org/abs/1602.07576) with invariant pooling over the rotation group. Match parameter counts approximately.
+- [ ] Repeat at 10% and 100% of the training labels. Does built-in symmetry help most when labels are scarce?
+### P5-B · Shape, texture and background
+- [ ] Assemble a small reviewed mask set spanning shapes and sources. Check annotation quality before treating a polygon or rectangle as a specimen boundary.
+- [ ] Prepare original, foreground-only, silhouette, background-only, edge, blurred and high-frequency versions. Fix crop geometry. Fill removed regions consistently and check that a cutout hole does not reveal the silhouette in background controls.
+- [ ] Evaluate a frozen model on perturbed inputs to measure sensitivity. Separately retrain on each representation to measure how much predictive information it contains.
+- [ ] Compare CNN and ViT errors on species pairs where [Diatoms of North America](https://diatoms.org/morphology) describes differences in outline versus fine structure. Review results with a knowledgeable identifier when possible.
+### P5-C · Resolution and physical dimensions
+- [ ] Compare aspect-preserving 96, 160, 224 and optionally 384 pixel inputs. Resize from the original PNG each time. Keep a distorted square resize as a diagnostic control.
+- [ ] Estimate major axis, minor axis, area and aspect ratio from reviewed masks. Validate a subset against manual measurements. Keep crop dimensions as a distinct baseline for detecting annotation shortcuts.
+- [ ] Compare measurement-only logistic regression, image-only classification and late fusion. Standardize measurements on training data, project through a small MLP and concatenate with image features before classification.
+- [ ] Test an image-only fallback for unknown calibration. Never apply UDE's scale to a new microscope without verification.
+- [ ] If small textures dominate errors, compare one global view with a second branch processing native-resolution patches. Track the extra inference cost.
+### P5-D · Hierarchical and multitask learning
+- [ ] Verify the species-to-genus mapping and morphology annotations. Review synonyms, ambiguous labels and missing entries. Morphology is an auxiliary attribute and may cross taxonomic boundaries.
+- [ ] Train a shared encoder with species, genus and morphology heads. Begin with species loss alone, add genus, then morphology. Use separate loss masks and normalize each head by its labeled count.
+- [ ] Start with L = L_species + 0.3 L_genus + 0.1 L_morphology. Tune weights on validation only. Skip a head with no labeled examples in a batch.
+- [ ] Introduce genus-only specimens from the full collection after excluding held-out groups. Compare with multitask training on the original species-labeled images alone.
+- [ ] Measure genus accuracy, within-genus errors, disagreement between heads and rare-species F1. Compare the genus head with summed species probabilities. Evaluate genus fallback separately.
+## Phase 6 · Label efficiency, self-supervision and retrieval
+### P6-A · Learning curves
+- [ ] Keep validation and test fixed. Use the same specimen IDs across models. Compare a scratch CNN, pretrained ResNet, ViT and frozen DINOv2.
+- [ ] Plot macro F1 and top-3 against labeled examples and GPU time. Report optimizer steps. A fixed number of epochs gives smaller subsets fewer updates, so add a matched-step comparison if needed.
+- [ ] For each experiment distinguish labeled images, additional unlabeled training images and external pretraining. Never expose held-out images through self-supervision.
+### P6-B · Pretext tasks
+- [ ] Start with SimCLR or a small DINO run. For DINO, stop gradients through the teacher, update it by exponential moving average and log centering and temperature settings. Verify that paired crops contain the specimen.
+- [ ] Track embedding variance, effective rank and nearest neighbors. Evaluate a frozen linear probe before full fine-tuning. A falling pretext loss alone is insufficient.
+### P6-C · Rare taxa and few-shot identification
+- [ ] Expand from D100 to D50, then D25. Rebuild manifests and audit specimen overlap across versions. Reserve unknown-species partitions before adding classes.
+- [ ] Compare cross-entropy embeddings, supervised contrastive learning and a Siamese encoder with triplet loss. Use species-balanced batches containing multiple specimens per species. Monitor active triplet fraction.
+- [ ] Evaluate 1-, 5- and 10-shot nearest-centroid and nearest-neighbor classification on held-out species. Define the number of candidate species per episode, separate support and query specimens, and use disjoint sources where feasible.
+- [ ] Report mean episodic accuracy, variation across episodes and top-k retrieval. Test adding a new species to the reference gallery without retraining.
+## Phase 7 · Calibration, unknown species and abstention
+- [ ] Distinguish unfamiliar species in known genera, unfamiliar genera, familiar species from new microscopes and unusable images. Report each separately. Genus-only labels do not prove a species is unknown.
+- [ ] Plot unknown-detection AUROC and precision-recall curves with unknown as positive. Report prevalence, false acceptance of unknowns and rejection of knowns at the chosen threshold.
+- [ ] Plot selective error versus coverage. Agree on acceptable error among accepted predictions with the intended user. Until then, show the curve and mark thresholds exploratory.
+- [ ] Freeze the model, calibration and rejection rule before final testing. Return a shortlist for uncertain known cases and a review warning for unfamiliar or poor-quality images. Offer genus fallback only if separately validated.
+## Phase 8 · Practical identification assistant
+- [ ] Confirm whether the intended input is a single isolated valve, a manually cropped region or a full field. Collect representative examples with permission and record the target device and available calibration.
+- [ ] Export a versioned bundle with checkpoint, preprocessing, label order, taxonomy mapping, calibration, threshold and optional training-only retrieval index.
+- [ ] Build a local demo showing the query, top three candidates with an expandable top five, similar labeled references, genus, review status and verified species guide links. Include a clear indication of the supported species list.
+- [ ] Check reference-image reuse terms before redistributing examples. Keep user uploads local by default. Record expert corrections only with consent and keep final evaluation data separate.
+- [ ] Compare exported predictions with the original PyTorch model on fixed examples. Measure time to first prediction, steady-state latency and memory on the actual device.
+- [ ] Run a small independent user evaluation. Record whether the correct species appears in the shortlist, time to identification, frequency of expert overrides and failure modes. Report sample size and uncertainty.
+## Phase 9 · Optional full-field segmentation
+## CS 182 experiment backlog
+## Ongoing experiment log
+### Run record template
+#### Run ID · date · status
+### Resume checklist
+- [ ] Read the latest log entry and check which files actually persist.
+- [ ] Verify the split and control before launching a run. Reuse completed results if the recipe matches.
+- [ ] Start with a small smoke test before committing T4 time.
+- [ ] Save and verify outputs, update the log, and identify the next unresolved question.
+### P2-00-d100v1-s42 · 2026-12-16 · start
+#### P2-00-d100v1-s42 · runner ready for GPU checks · 0/12
+#### P3-parent-v1 and P6-A-s42 · metadata milestone
+#### P7-D25-reserve-s42
+#### P4-01 · input smoke
+#### P2-00-d100v1-s42 · 12/12 verified, discrepancy open
+#### P8-preview · P2-00-d100v1-s42
+#### P2-00cuda-d100v1-s42 · reproduction verified
+#### P2-01-d100v1-s42 · verified
+#### P2-02-d100v1-s42 · verified
+#### P2-03-d100v1-s42 · verified
+#### P2-04-d100v1-s42 · verified
+#### P2-05a-d100v1-s42 · verified
+#### P2-05b-d100v1-s42 · verified
+#### P2-06-d100v1-s42 · decision before run
+#### P2-06-d100v1-s42 · verified
+#### P3-parent-v1-cal12 · frozen before grouped training
+#### P2-00-d100v1-s43 · verified
+#### P2-05b-d100v1-s43 · verified
+#### P2-06-d100v1-s43 · verified
+#### P2-00-d100v1-s44 · verified
+#### P2-05b-d100v1-s44 · verified
+#### P2-06-d100v1-s44 · verified
+#### P2 verified · P3-00 and P3-06 next
+#### P3-00-d100v1-s42 verified · P3-06-d100v1-s42 paused at 1/12
+#### P3-00-d100v1-s42 · source error screen
+#### P4-01 / P7 / P8 preparation
+#### P8-preview · grouped training index verified
+#### P4-01-frozen / P6-A-centroid · verified grouped validation
+#### P7-reference · exploratory development only
+#### P8-review-v1-P3-00-d100v1-s42 · local candidate
+#### P3 padding / P5-A / P6-B diagnostics
+## Current handoff · 2026-12-16 13:59 UTC
+P2-00-d100v1-s42
+P2-00-d100v1-s43
+P2-00-d100v1-s44
+P2-00cuda-d100v1-s42
+P2-01-d100v1-s42
+P2-02-d100v1-s42
+P2-03-d100v1-s42
+P2-04-d100v1-s42
+P2-05a-d100v1-s42
+P2-05b-d100v1-s42
+P2-05b-d100v1-s43
+P2-05b-d100v1-s44
+P2-06-d100v1-s42
+P2-06-d100v1-s43
+P2-06-d100v1-s44
+P3-00-d100v1-s42
+P3-06-d100v1-s42
+phase2.lock
+## Start · 2026-12-16 · P2-00-d100v1-s42
+No prior worker, runtime or checkpoint found. Free standard T4 provisioned. Colab execute_code requires approval and the workspace policy is never. No training or validation. Check STOP, workers, saved artifacts and list_runtimes/list_sessions before retrying. Reuse an idle free T4 when execution is permitted. Data audit underway locally.
+
+Archive saved as data/ude.zip (4,968,458,460 bytes), SHA-256 in manifests/ude.sha256. One-to-one join, unique IDs, species paths and counts.csv checks passed. If interrupted before cache completion, run python3 prepare.py build with numpy, pandas and opencv-python-headless. Use python3 prepare.py fetch only if the archive is missing.
+
+P2-00-d100v1-s42 data milestone. prepare.py and inspect_data.py verified 67,594 unique decoded images, 101 species and official counts. manifests/d100-v1.json pins hashes and train mean/std 0.86740702/0.06814616. manifests/d100-v1.csv.gz retains geometry, annotation_id, type and image_filename including sample information. No separate slide field. 123 genus discrepancies in reports/genus.csv retained as supplied. Species agree with paths. Reviewed reports/grid.png, narrow specimens look faint at 96 pixels and quarter turns preserve framing. Recheck with python3 inspect_data.py before smoke training. GPU execution still blocked.
+
+### P2-00-d100v1-s42 · runner milestone · 0/12 epochs
+Seven local CPU tests passed with /tmp/diaenv/bin/python -m unittest discover -s tests -v. Includes the hand-calculated absent prediction, split/cache integrity, transforms and model shapes, untrained fixed-batch reload, RNG recovery, corruption detection and paired arithmetic. No training, GPU smoke, validation scores, real checkpoint exports or test evaluation. The separate gpu-check.md reported T4 success but this worker's Colab execute_code retry still required approval, unavailable under the never policy. No session was opened by this worker.
+
+Next check STOP, active workers, persisted artifacts and existing Colab sessions. Follow [PHASE2.md](../PHASE2.md) for exact transfer, restore and verification steps. On an idle free T4 with execution permitted, run python3 phase2.py smoke then export, python3 phase2.py train --through 1 then export and verify. Increment one epoch per verified export through 12 before python3 phase2.py validate. No later run authorized by the experimental sequence yet. No COMPLETE marker.
+
+
+exec
+/bin/bash -lc "date -u; ls /tmp/diaenv/bin/python; which python3; ls data; cat reports/comparison.md | head -25; sed -n '1,32p;128,157p;199,213p;245,273p' PLAN.md" in /home/max/Projects/diatoms
+ succeeded in 0ms:
+Wed Dec 16 14:45:29 UTC 2026
+/tmp/diaenv/bin/python
+/usr/bin/python3
+d100-v1-96.npy
+features
+huggingface
+preview-p300.html
+review-v1-P3-00-d100v1-s42
+ude.zip
+| Recipe | Seed | Validation macro F1 | Top 3 | Rare recall | Control | Δ F1 (pp) |
+|---|---|---|---|---|---|---|
+| P2-00 | 42 | 44.67% | 86.45% | 31.16% | — | — |
+| P2-00 | 43 | 45.16% | 86.51% | 29.42% | — | — |
+| P2-00 | 44 | 45.45% | 86.84% | 29.54% | — | — |
+| P2-00cuda | 42 | 47.14% | 87.72% | 33.36% | — | — |
+| P2-01 | 42 | 44.60% | 84.11% | 31.32% | P2-00 | -0.07 |
+| P2-02 | 42 | 50.20% | 90.37% | 35.86% | P2-00 | +5.53 |
+| P2-03 | 42 | 45.52% | 85.31% | 37.92% | P2-00 | +0.85 |
+| P2-04 | 42 | 40.90% | 83.00% | 26.47% | P2-00 | -3.76 |
+| P2-05a | 42 | 30.10% | 78.38% | 14.45% | P2-04 | -10.81 |
+| P2-05b | 42 | 53.81% | 89.64% | 40.83% | P2-04 | +12.90 |
+| P2-05b | 43 | 54.64% | 89.93% | 42.67% | P2-04 | — |
+| P2-05b | 44 | 54.97% | 89.90% | 41.72% | P2-04 | — |
+| P2-06 | 42 | 62.78% | 94.01% | 53.91% | P2-05b | +8.97 |
+| P2-06 | 43 | 62.68% | 94.15% | 51.70% | P2-05b | +8.04 |
+| P2-06 | 44 | 62.56% | 93.81% | 53.23% | P2-05b | +7.59 |
+
+P2-06 vs P2-05b paired Δ F1 over seeds 42–44 +8.20 ± 0.71 pp (sample SD).
+
+P2-00 validation macro F1 45.09% ± 0.40 pp. Paired Δ vs reference +0.00 ± 0.00 pp.
+
+P2-05b validation macro F1 54.47% ± 0.60 pp. Paired Δ vs reference +9.38 ± 0.21 pp.
+
+P2-06 validation macro F1 62.67% ± 0.11 pp. Paired Δ vs reference +17.58 ± 0.51 pp.
+# Diatom identification · Implementation and experiment plan
+
+Updated 2026-12-16 · Phase 2 complete · P3-06 resume epoch 2 when free T4 returns · P4-01 in progress
+
+Build an identification assistant for a single cropped microscope image. Return a ranked shortlist of species, similar labeled specimens, and a warning when the evidence is weak. The first practical test is whether the correct species appears in the top three for an independently collected specimen.
+
+Use this file as the project log. Check off work when the evidence is saved, record failed experiments too, and leave a specific next run at the top. All unchecked tasks are proposals. The core path fits a single Colab T4. Research extensions can proceed independently once their prerequisites are met.
+
+[Resume steps](RESUME.md) · [Phase 2 comparison](reports/comparison.md) · [Grouped errors](reports/P3-00-d100v1-s42/review.md) · [Calibration curves](reports/P3-00-d100v1-s42/confidence/curves.png) · [Model card](MODEL_CARD.md)
+
+## Roadmap
+
+| Phase | Work | State | Decision |
+|---|---|---|---|
+| 1 | Audit D100 and train three baselines | Complete | Use ResNet-18 as the reference |
+| 2 | Make runs reproducible and test three interventions | Complete | Which changes improve validation macro F1? |
+| 3 | Evaluate source shift and inspect errors | In progress | Do gains hold on independent sources? |
+| 4 | Compare pretrained architectures and frozen features | In progress | Which two models justify further tuning? |
+| 5 | Study morphology, invariance and fine detail | Research | Which image properties matter? |
+| 6 | Study label efficiency and rare species | Research | How many labels do we need? |
+| 7 | Calibrate confidence and detect unfamiliar inputs | In progress | When should the assistant defer? |
+| 8 | Package and evaluate a working assistant | In progress | Is it helpful on the intended microscope? |
+| 9 | Locate specimens in full microscope fields | Optional | Is automatic cropping worth labeling masks? |
+
+**Shortest route to a demo** — Complete 2 and 3, run the frozen DINOv2 probe in 4, then move to 7 and 8 with the best validated classifier. Revisit 5 and 6 when an observed failure motivates them. Skip 9 if users already have individual crops.
+
+## Scientific questions
+
+1. **Architecture and optimization.** How much do locality, weight sharing, residual connections, attention and pretrained features contribute under matched conditions?
+2. **Morphology.** Can we improve recognition by preserving physical size, encoding rotation symmetry or supervising genus alongside species?
+3. **Generalization.** How well does performance transfer to different source slides, microscopes and species absent from training?
+
+
+## Phase 3 · Source shift and error analysis
+
+**Question** — Can the model identify a specimen from a new slide, or is it using source-specific cues?
+
+- [x] Preserve the official split for comparison. Build a second manifest from the full crop metadata. Identify groups by collection sample or physical slide when reliable. Merge image chunks from the same parent. Fall back to source image ID if necessary and describe the remaining uncertainty.
+- [x] Inspect species-by-group counts before splitting. Create disjoint train, validation and test groups with approximate class balance where possible. Save group assignments before training and assert zero group intersections.
+- [x] List species confined to a single group. Report covered species and specimen counts. Separate evaluation of unseen classes from closed-set metrics. Never move individual crops between groups just to fill coverage gaps.
+- [x] Audit near duplicates and overlapping annotations using coordinates, hashes and visual inspection. Group repeated views of the same specimen. Rebuild any affected splits.
+- [ ] Retrain the reference and Phase 2 winner from their original initializations on the grouped training set. Refit normalization and class weights. Keep held-out images out of feature learning, including unlabeled pretraining.
+- [ ] Compare the two models on the same supported species. Report uncertainty by resampling source groups together. Differences between official and grouped scores also reflect changes in class mix and training size.
+- [ ] Reserve a separate, expert-labeled set from the intended microscope if available. Record calibration, preparation, magnification, focus and cropping method. Keep a final external set untouched by tuning.
+
+### Error review
+
+1. Produce raw and row-normalized confusion matrices. Rank confusions by count and by conditional error rate, alongside class support.
+2. Review the most frequent within-genus and cross-genus errors. Show each query with its nearest training examples from the correct and predicted species.
+3. Tag failures involving blur, debris, overlap, truncated valves, unusual views, severe downsampling, uncertain annotation or genuinely similar morphology. Preserve original labels and log proposed corrections separately.
+4. Compare performance by source, class frequency, aspect ratio and native pixel size. Check whether padding alone predicts species.
+5. Inspect feature maps, Grad-CAM, transformer attention and patch occlusion on matched examples. Confirm hypotheses through input perturbations. A heatmap alone cannot establish which feature caused a prediction.
+
+**Exit** — A frozen grouped manifest, a coverage report and a ranked list of failure modes. If the apparent gain disappears across sources, prioritize source robustness before adding model capacity.
+
+## Phase 4 · Architecture and representation comparison
+
+Start with the cheapest informative experiment. Use identical splits and the same tuning budget per family. Keep a matched-input comparison separate from a comparison using each pretrained model's preferred transforms. Report any changes in input resolution, normalization, training data or effective batch size.
+
+| ID | Candidate | Implementation and question |
+|---|---|---|
+| P4-01 | Frozen DINOv2 ViT-S/14 | Cache 384-dimensional CLS features. Does a linear head beat fine-tuned ResNet-18? |
+
+- [ ] Compare a plain CNN, the same CNN with rotations, and a [group-equivariant CNN](https://arxiv.org/abs/1602.07576) with invariant pooling over the rotation group. Match parameter counts approximately.
+- [x] Evaluate a fixed angle sweep on validation images. Report worst-angle accuracy, fraction of predictions that change and mean confidence shift. Test angles outside the modeled rotation group separately.
+- [x] Compare four-view test-time averaging with single-view inference, including the added latency. Keep augmented copies within their original split.
+- [ ] Repeat at 10% and 100% of the training labels. Does built-in symmetry help most when labels are scarce?
+
+### P5-B · Shape, texture and background
+
+- [ ] Assemble a small reviewed mask set spanning shapes and sources. Check annotation quality before treating a polygon or rectangle as a specimen boundary.
+- [ ] Prepare original, foreground-only, silhouette, background-only, edge, blurred and high-frequency versions. Fix crop geometry. Fill removed regions consistently and check that a cutout hole does not reveal the silhouette in background controls.
+- [ ] Evaluate a frozen model on perturbed inputs to measure sensitivity. Separately retrain on each representation to measure how much predictive information it contains.
+- [ ] Compare CNN and ViT errors on species pairs where [Diatoms of North America](https://diatoms.org/morphology) describes differences in outline versus fine structure. Review results with a knowledgeable identifier when possible.
+
+### P5-C · Resolution and physical dimensions
+
+| Autoencoder | Reconstruct input pixels through a bottleneck | Does low reconstruction loss predict useful embeddings? |
+| [MAE](https://arxiv.org/abs/2111.06377) | Predict missing image patches in pixel space | Compare mask fractions and fine detail |
+| [SimCLR](https://arxiv.org/abs/2002.05709) | Match two views of the same specimen against other images | Inspect false negatives from the same species |
+| [BYOL](https://arxiv.org/abs/2006.07733) | Predict a moving target encoder's view without explicit negatives | Monitor feature variance |
+| [DINO](https://arxiv.org/abs/2104.14294) | Match teacher prototype distributions across crops | Monitor entropy, teacher momentum and collapse |
+| [iBOT](https://arxiv.org/abs/2111.07832) | Predict teacher features for hidden patches | Compare with pixel reconstruction |
+
+- [ ] Start with SimCLR or a small DINO run. For DINO, stop gradients through the teacher, update it by exponential moving average and log centering and temperature settings. Verify that paired crops contain the specimen.
+- [ ] Track embedding variance, effective rank and nearest neighbors. Evaluate a frozen linear probe before full fine-tuning. A falling pretext loss alone is insufficient.
+- [x] Use pretrained DINOv2 as an external benchmark. Its combination of global self-distillation, masked patch prediction and feature dispersion is an optional study if smaller experiments justify the compute.
+- [x] Fit PCA or UMAP to training embeddings. Color by species, genus and source in separate views. Quantify clustering with held-out retrieval accuracy.
+
+### P6-C · Rare taxa and few-shot identification
+
+- [ ] Expand from D100 to D50, then D25. Rebuild manifests and audit specimen overlap across versions. Reserve unknown-species partitions before adding classes.
+- [ ] Compare cross-entropy embeddings, supervised contrastive learning and a Siamese encoder with triplet loss. Use species-balanced batches containing multiple specimens per species. Monitor active triplet fraction.
+- [ ] Evaluate 1-, 5- and 10-shot nearest-centroid and nearest-neighbor classification on held-out species. Define the number of candidate species per episode, separate support and query specimens, and use disjoint sources where feasible.
+- [ ] Report mean episodic accuracy, variation across episodes and top-k retrieval. Test adding a new species to the reference gallery without retraining.
+
+**Published context** — [Table 4 of the paper](https://academic.oup.com/gigascience/article/doi/10.1093/gigascience/giae087/7912108) reports 65.07%, 62.83% and 68.24% macro F1 for ResNet-50, ViT-L/16 and MAE-pretrained ViT respectively on D50 with an 80/20 protocol. D100 uses different classes and training proportions. Label any attempted replication with the precise split, checkpoint and model size.
+
+## Phase 7 · Calibration, unknown species and abstention
+
+A closed-set softmax model must distribute probability across known classes even for a species it has never seen. The assistant needs an explicit review policy.
+
+- [x] Reserve disjoint sets of unknown species for development and final evaluation. Start with species outside D100, deduplicate by specimen and check source overlap. Revisit these partitions before changing the training vocabulary.
+- [ ] Distinguish unfamiliar species in known genera, unfamiliar genera, familiar species from new microscopes and unusable images. Report each separately. Genus-only labels do not prove a species is unknown.
+- [x] Set aside calibration data separate from model selection and final testing. Fit a scalar temperature to known-class logits by minimizing negative log-likelihood. Compare reliability diagrams, expected calibration error with specified bins, NLL and Brier score.
+- [x] Compare maximum probability, entropy, energy score and distance to training embeddings. Try Monte Carlo dropout only for models trained with dropout. Try a seed ensemble if latency permits.
+
+mcp: colab/get_subscription started
+mcp: colab/get_subscription (completed)
+mcp: colab/list_runtime_specs started
+mcp: colab/list_runtime_specs (completed)
+mcp: colab/list_runtimes started
+mcp: colab/list_runtimes (completed)
+exec
+/bin/bash -lc 'source /tmp/diaenv/bin/activate; export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 HF_HOME=$PWD/data/huggingface; test ! -e overnight/STOP && python grouped.py verify --recipe P3-06; python bundle.py runs/P3-06-d100v1-s42 --check; ls manifests; cat unknowns.py' in /home/max/Projects/diatoms
+ succeeded in 0ms:
+/bin/bash: line 1: /tmp/diaenv/bin/activate: No such file or directory
+/bin/bash: line 1: python: command not found
+/bin/bash: line 1: python: command not found
+d100-v1.csv.gz
+d100-v1.json
+official-nested42.csv
+parent-nested42.csv
+parent-train-v1.csv.gz
+parent-train-v1.json
+parent-v1.csv
+ude.sha256
+unknown-d100-v1.csv
+"""Reserve D25-only labels for D100 novelty detection. No model inference."""
+import hashlib
+import json
+import zipfile
+from pathlib import Path
+import cv2
+import numpy as np
+import pandas as pd
+from prepare import ARCHIVE, TABLE, sha, DIGEST
+from partitions import parent
+
+def reserve():
+    assert sha(ARCHIVE)==DIGEST.read_text().strip()
+    d = pd.read_csv(TABLE)
+    g = pd.read_csv('manifests/parent-v1.csv')
+    assert g.annotation_id.equals(d.annotation_id)
+    with zipfile.ZipFile(ARCHIVE) as z:
+        paths = [n for n in z.namelist() if 'Subset_n25/' in n]
+        x = pd.concat([pd.read_csv(z.open(n),keep_default_na=False)
+                       for n in paths if n.endswith('.csv')],ignore_index=True)
+        assert x.annotation_id.is_unique and x.cutout_filename.is_unique
+        u = x[~x.species.isin(d.species)].copy()
+        assert len(x)-len(u)==len(d) and set(d.annotation_id)<=set(x.annotation_id)
+        assert not u.annotation_id.isin(d.annotation_id).any()
+        assert not u.cutout_filename.isin(d.cutout_filename).any()
+        assert not u.species.isin(['','None']).any()
+        assert (u.species.str.split().str[0]==u.genus).all()
+        png = {Path(n).name:n for n in paths if n.endswith('.png')}
+        u['path'] = u.cutout_filename.map(png)
+        assert u.path.str.split('/').str[-2].eq(u.species).all()
+        def digest(p):
+            im = cv2.imdecode(np.frombuffer(z.read(p),np.uint8),0)
+            return hashlib.sha256(im.tobytes()).hexdigest()
+        u['pixel_sha256'] = u.path.map(digest)
+    assert u.pixel_sha256.is_unique and not u.pixel_sha256.isin(d.pixel_sha256).any()
+    u['parent'] = parent(u.image_filename)
+    u['source_split'] = u.parent.map(g.set_index('parent').grouped.to_dict()).fillna('new')
+    u['shared_id'] = u.image_id.isin(d.image_id)
+    u['category'] = np.where(u.genus.isin(d.species.str.split().str[0]),'known_genus','novel_genus')
+    rng = np.random.default_rng(42)
+    for cat,a in u.groupby('category'):
+        key = 'species' if cat=='known_genus' else 'genus'
+        dev,final = np.array_split(rng.permutation(sorted(a[key].unique())),2)
+        u.loc[a.index,'reserve'] = np.where(a[key].isin(dev),'development','final')
+    assert u.groupby('species').reserve.nunique().max()==1
+    assert u[u.category=='novel_genus'].groupby('genus').reserve.nunique().max()==1
+    out = Path('manifests/unknown-d100-v1.csv')
+    u.sort_values('annotation_id').to_csv(out,index=False)
+    summary = u.groupby(['reserve','category']).agg(species=('species','nunique'),
+        crops=('species','size'),shared_image=('shared_id','sum'))
+    print(sha(out),summary)
+    summary.join(pd.crosstab([u.reserve,u.category],u.source_split)).to_csv('reports/unknown.csv')
+
+if __name__=='__main__':
+    reserve()
+
+mcp: colab/create_runtime started
+mcp: colab/create_runtime (failed)
+exec
+/bin/bash -lc "ls -l /tmp/diaenv/bin; /tmp/diaenv/bin/python -c 'import numpy,pandas,torch'; python3 -c 'import numpy,pandas,torch'; ls -a /tmp | head -30; which uv; cat probe.py | head -80; sed -n '158,179p' PLAN.md" in /home/max/Projects/diatoms
+ succeeded in 1718ms:
+total 80
+-rwxr-xr-x 1 max max 171 Dec 16 08:46 f2py
+-rwxr-xr-x 1 max max 171 Dec 16 13:47 fonttools
+-rwxr-xr-x 1 max max 175 Dec 16 09:01 hf
+-rwxr-xr-x 1 max max 193 Dec 16 09:01 huggingface-cli
+-rwxr-xr-x 1 max max 161 Dec 16 09:01 idna
+-rwxr-xr-x 1 max max 160 Dec 16 08:46 isympy
+-rwxr-xr-x 1 max max 187 Dec 16 09:01 normalizer
+-rwxr-xr-x 1 max max 171 Dec 16 08:46 numpy-config
+-rwxr-xr-x 1 max max 174 Dec 16 08:46 pip
+-rwxr-xr-x 1 max max 174 Dec 16 08:46 pip3
+-rwxr-xr-x 1 max max 174 Dec 16 08:46 pip3.14
+-rwxr-xr-x 1 max max 168 Dec 16 13:47 pyftmerge
+-rwxr-xr-x 1 max max 169 Dec 16 13:47 pyftsubset
+lrwxrwxrwx 1 max max   7 Dec 16 08:46 python -> python3
+lrwxrwxrwx 1 max max  16 Dec 16 08:46 python3 -> /usr/bin/python3
+lrwxrwxrwx 1 max max   7 Dec 16 08:46 python3.14 -> python3
+-rwxr-xr-x 1 max max 185 Dec 16 09:01 tiny-agents
+-rwxr-xr-x 1 max max 196 Dec 16 08:47 torchfrtrace
+-rwxr-xr-x 1 max max 175 Dec 16 08:47 torchrun
+-rwxr-xr-x 1 max max 161 Dec 16 09:01 tqdm
+-rwxr-xr-x 1 max max 191 Dec 16 09:01 transformers
+-rwxr-xr-x 1 max max 199 Dec 16 09:01 transformers-cli
+-rwxr-xr-x 1 max max 166 Dec 16 13:47 ttx
+lrwxrwxrwx 1 max max   7 Dec 16 08:46 𝜋thon -> python3
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import numpy,pandas,torch
+ModuleNotFoundError: No module named 'numpy'
+.
+..
+.ICE-unix
+.X11-unix
+.XIM-unix
+.agents
+.aws
+.codex
+.font-unix
+.git
+codex-bwrap-synthetic-mount-targets-1000
+codex-daemon-1000
+dia-encoder.log
+dia-pip.log
+dia-plots.log
+dia_export.sh
+dia_mpl
+dia_note
+dia_prune.py
+dia_record.py
+dia_remote.py
+dia_result
+dia_summary
+dia_transfer.py
+diaenv
+diapart
+icl-colab-call.py
+icl-colab-fetch.py
+icl-colab-full.json
+icl-colab-pilot-setup.py
+"""P4-01 feature probes. One configuration per invocation, on Colab T4 only."""
+import argparse
+import json
+from pathlib import Path
+import torch
+from torch import nn
+from retrieval import read
+from metrics import metrics
+from prepare import sha
+import pandas as pd
+import numpy as np
+
+def train(root,rep,head,seed,through):
+    import google.colab
+    assert torch.cuda.get_device_name() in ['Tesla T4','NVIDIA T4']
+    train,val,x,v=read(root)
+    j=['cls','mean','masked'].index(rep)
+    meta=json.loads(Path('manifests/parent-train-v1.json').read_text())
+    labels=pd.Index(meta['labels'])
+    y=torch.tensor(labels.get_indexer(train.species),device='cuda')
+    truth=labels.get_indexer(val.species)
+    xt=torch.from_numpy(x[:,j]).cuda()
+    xv=torch.from_numpy(v[:,j]).cuda()
+    std,mu=torch.std_mean(xt,dim=0)
+    xt=(xt-mu)/std.clamp_min(1e-6)
+    xv=(xv-mu)/std.clamp_min(1e-6)
+    cfg=dict(cache=root.name,code=sha(Path(__file__)),seed=seed,head=head,rep=rep,
+             batch=256,lr=.001,epochs=12,decay=.0001,torch=str(torch.__version__))
+    folder=Path('runs')/f'P4-01-{rep}-{head}-s{seed}'
+    folder.mkdir(exist_ok=True,parents=True)
+    torch.manual_seed(seed)
+    g=torch.Generator().manual_seed(seed)
+    net=(nn.Linear(384,len(labels)) if head=='linear' else
+         nn.Sequential(nn.Linear(384,256),nn.GELU(),nn.Linear(256,len(labels)))).cuda()
+    opt=torch.optim.AdamW(net.parameters(),lr=cfg['lr'],weight_decay=cfg['decay'])
+    sched=torch.optim.lr_scheduler.CosineAnnealingLR(opt,cfg['epochs'])
+    last=folder/'last.pt'
+    history=[]
+    best=None
+    if last.exists():
+        ck=torch.load(last,map_location='cpu',weights_only=True)
+        assert ck['cfg']==cfg
+        net.load_state_dict(ck['model'])
+        opt.load_state_dict(ck['optimizer'])
+        sched.load_state_dict(ck['schedule'])
+        g.set_state(ck['rng'])
+        best,history=ck['best'],ck['history']
+    for epoch in range(len(history)+1,min(through,cfg['epochs'])+1):
+        if Path('overnight/STOP').exists():
+            return
+        net.train()
+        torch.cuda.synchronize()
+        import time
+        start=time.monotonic()
+        for ids in torch.randperm(len(y),generator=g).split(cfg['batch']):
+            opt.zero_grad(set_to_none=True)
+            nn.functional.cross_entropy(net(xt[ids]),y[ids]).backward()
+            opt.step()
+        sched.step()
+        with torch.no_grad():
+            scores=net.eval()(xv).cpu()
+        m=metrics(truth,scores.numpy(),meta['counts'])
+        history.append(dict(epoch=epoch,seconds=time.monotonic()-start,macro_f1=m['macro_f1'],
+                            top3=m['top3'],rare=m['rare']['recall']))
+        if best is None or best['f1']<m['macro_f1']:
+            best=dict(model={k:v.cpu().clone() for k,v in net.state_dict().items()},
+                      epoch=epoch,f1=m['macro_f1'],scores=scores)
+        tmp=folder/'state.part'
+        torch.save(dict(cfg=cfg,model=net.state_dict(),optimizer=opt.state_dict(),
+                        schedule=sched.state_dict(),rng=g.get_state(),history=history,
+                        best=best,mean=mu,std=std),tmp)
+        tmp.replace(last)
+        print(history[-1],sha(last),flush=True)
+    if best is not None:
+        net.load_state_dict(best['model'])
+        with torch.no_grad():
+            torch.testing.assert_close(net.eval()(xv).cpu(),best['scores'])
+        np.savez_compressed(folder/'validation.npz',logits=best['scores'].numpy(),truth=truth,
+            specimen=val.annotation_id.to_numpy(),source=val.image_id.to_numpy())
+        (folder/'metrics.json').write_text(json.dumps(dict(cfg=cfg,history=history,
+| P4-02 | ConvNeXt-Tiny | Compare modern convolutional blocks and LayerNorm with ResNet at matched input resolution |
+| P4-03 | ViT-S/16 or DeiT-Small | Compare random and supervised pretrained initialization with the same architecture |
+| P4-04 | EfficientNet-B0 | Measure accuracy per unit of inference time. Try B2 only if scaling looks useful |
+| P4-05 | ResNet-50 | Test additional depth against a standard-stem ResNet-18 under comparable settings |
+| P4-06 | DINOv2 adaptation | Compare frozen head, last blocks unfrozen, LoRA and full fine-tuning |
+| P4-07 | MAE-pretrained ViT | Compare masked reconstruction pretraining with supervised weights on the same ViT variant |
+
+### P4-01 · Frozen feature workflow
+
+- [x] Load a pinned [DINOv2](https://arxiv.org/abs/2304.07193) checkpoint in evaluation mode. Replicate grayscale into RGB and pad to a patch-compatible input such as 224 × 224. Avoid center crops that cut off long valves.
+- [x] Cache features with specimen ID, split, model revision and transform fingerprint. Keep separate caches for changed transforms. Use only training vectors to build the retrieval index.
+- [ ] Compare cosine nearest centroid, k-nearest neighbors with k in {1, 5, 15}, logistic regression and a shallow MLP. Fit scaling and any dimensionality reduction on training features.
+- [x] Compare CLS with pooled patch embeddings. Exclude padding patches in a separate pooling experiment. Inspect nearest neighbors for background and source matches.
+- [x] Repeat retrieval excluding neighbors from the query's source when possible. Use the same restrictions when comparing representations.
+
+### Attention and fine-tuning extensions
+
+- [ ] Compare patch sizes 8, 16 and 32 using compatible checkpoints or controlled scratch models. At 224 pixels these yield 784, 196 and 49 image tokens respectively. Record memory use and throughput.
+- [ ] Test CLS versus mean pooling, learned versus sinusoidal position encodings, then attention head count at fixed embedding width. Change one factor per comparison.
+- [ ] For LoRA, start on query and value projections. Record rank, scale, target layers and trainable parameter fraction. Measure optimizer memory and compare with training just the head.
+- [ ] If a model exceeds T4 memory, use mixed precision, smaller microbatches and accumulation. Record BatchNorm behavior since accumulation does not reproduce large-batch statistics.
+
+
+exec
+/bin/bash -lc 'export PATH=/tmp/diaenv/bin:$PATH; export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 HF_HOME=$PWD/data/huggingface; test ! -e overnight/STOP && python grouped.py verify --recipe P3-06; python bundle.py runs/P3-06-d100v1-s42 --check; sha256sum -c reports/features.sha256 | tail -1; head -1 manifests/unknown*; cat confidence.py | head -85; cat frozen.py | head -65; cat reports/unknown.csv' in /home/max/Projects/diatoms
+ succeeded in 5237ms:
+Fixed batch reload passed 1
+Verified 5 files
+data/features/31d3777a3ee46da05fbf5eea2de0e1a705a76d7dcaff490a7469308b519e7eb0/val-10752.npz: OK
+annotation_id,type,genus,species,subspecies,annotator,bbox_x0,bbox_y0,bbox_x1,bbox_y1,shape,points,image_id,image_filename,cutout_filename,subset,path,pixel_sha256,parent,source_split,shared_id,category,reserve
+"""Exploratory grouped reference analysis, with separate calibration parents."""
+from pathlib import Path
+import json
+import zipfile
+import numpy as np
+import pandas as pd
+import cv2
+import torch
+from calibration import anomaly,calibration,temperature,curves
+from prepare import CACHE,ARCHIVE,resize,sha
+from phase2 import predict,load_best
+from frozen import encoder,encode,source
+from preview import index
+
+def analyze(run,root):
+    net,best=load_best(run,'cpu')
+    assert best['meta']['protocol']=='parent-v1-cal12'
+    d=source()
+    cal=d.query("grouped=='calibration'")
+    val=d.query("grouped=='val'")
+    u=pd.read_csv('manifests/unknown-d100-v1.csv')
+    u=u[(u.reserve=='development')&u.parent.isin(val.parent)]
+    assert set(u.parent).isdisjoint(cal.parent)
+    assert set(u.species).isdisjoint(d.species)
+    out=Path('reports')/run.name/'confidence'
+    out.mkdir(exist_ok=True,parents=True)
+    labels=pd.Index(best['meta']['labels'])
+    y=labels.get_indexer(val.species)
+    x=np.load(CACHE,mmap_mode='r')
+    def infer(arr):
+        return predict(net,torch.from_numpy(arr)[:,None],best['config'],best['meta']).numpy()
+    def check():
+        if Path('overnight/STOP').exists():
+            raise SystemExit()
+    def score(rows):
+        pieces=[]
+        for piece in np.array_split(rows, (len(rows)+255)//256):
+            check()
+            pieces.append(infer(x[piece]))
+        return np.vstack(pieces)
+    c=score(cal.index.to_numpy())
+    temp=temperature(c,labels.get_indexer(cal.species))
+    print('temperature',temp,flush=True)
+    z=score(val.index.to_numpy())
+    np.savez_compressed(out/'known.npz',calibration=c,calibration_ids=cal.annotation_id.to_numpy(),
+            validation=z,validation_ids=val.annotation_id.to_numpy())
+    result=dict(run=run.name,weights=sha(run/'best.pt'),temperature=temp,bins=15,
+                raw=calibration(z,y,1),scaled=calibration(z,y,temp),groups={})
+    (out/'calibration.json').write_text(json.dumps(result,indent=2))
+    check()
+    with zipfile.ZipFile(ARCHIVE) as archive:
+        imgs=[cv2.imdecode(np.frombuffer(archive.read(p),np.uint8),0) for p in u.path]
+    uz=infer(np.stack([resize(im) for im in imgs]))
+    known=anomaly(z,temp)
+    unknown=anomaly(uz,temp)
+    _,bank=index(root)
+    with np.load(Path('reports/P4-01')/root.name/'cls.npz') as f:
+        assert np.array_equal(f['specimen'],val.annotation_id)
+        known['distance']=1-f['similarities'][:,0]
+    din=encoder('cpu')
+    distance=[]
+    for i in range(0,len(imgs),32):
+        check()
+        feat=torch.from_numpy(encode(din,imgs[i:i+32])[:,0])
+        distance.extend((1-(torch.nn.functional.normalize(feat)@bank.T).amax(1)).tolist())
+    unknown['distance']=np.array(distance)
+    correct=z.argmax(1)==y
+    for group,g in u.groupby('category'):
+        result['groups'][group]=dict(n=len(g),species=g.species.nunique())
+        for key in known:
+            m=curves(known[key],unknown[key][u.category==group],correct)
+            result['groups'][group][key]={k:float(m.pop(k)) for k in ['auroc','ap','prevalence']}
+            pd.DataFrame(m).to_csv(out/f'{group}-{key}.csv.gz',index=False)
+    pd.DataFrame(unknown,index=u.annotation_id).to_csv(out/'unknown_scores.csv')
+    (out/'results.json').write_text(json.dumps(result,indent=2))
+    print(result['groups'])
+if __name__=='__main__':
+    import sys
+    analyze(Path(sys.argv[1]),Path(sys.argv[2]))
+"""P4-01 frozen DINOv2. Extract only grouped train and validation, from native crops."""
+import hashlib
+import json
+import zipfile
+from pathlib import Path
+import cv2
+import numpy as np
+import pandas as pd
+import torch
+from prepare import TABLE, ARCHIVE, DIGEST, sha
+
+REV='ed25f3a31f01632728cabb09d1542f84ab7b0056'
+MODEL='facebook/dinov2-small'
+GROUPS=Path('manifests/parent-train-v1.csv.gz')
+
+def fit(im):
+    h,w=im.shape
+    a,b=[max(1,round(224*n/max(h,w))) for n in (h,w)]
+    y,x=(224-a)//2,(224-b)//2
+    p=np.full((224,224),round(im.mean()),dtype='uint8')
+    p[y:y+a,x:x+b]=cv2.resize(im,(b,a),interpolation=cv2.INTER_AREA)
+    mask=np.zeros_like(p)
+    mask[y:y+a,x:x+b]=1
+    # Include every patch intersecting the specimen crop, even for thin valves.
+    return p,mask.reshape(16,14,16,14).any((1,3)).flatten()
+
+def encoder(device):
+    from transformers import AutoModel
+    net=AutoModel.from_pretrained(MODEL,revision=REV,use_safetensors=True).eval().to(device)
+    assert net.config.patch_size==14 and net.config.hidden_size==384
+    return net.requires_grad_(False)
+
+@torch.inference_mode()
+def encode(net,ims):
+    p,mask=map(np.stack,zip(*(fit(im) for im in ims)))
+    device=next(net.parameters()).device
+    x=torch.as_tensor(p,device=device)[:,None].float()/255
+    x=(x-x.new_tensor([.485,.456,.406])[:,None,None])/x.new_tensor([.229,.224,.225])[:,None,None]
+    out=net(pixel_values=x).last_hidden_state.float()
+    patch=out[:,1:]
+    m=torch.as_tensor(mask,device=device)[:,:,None]
+    reps=torch.stack([out[:,0],patch.mean(1),(patch*m).sum(1)/m.sum(1)],1)
+    assert reps.shape==(len(ims),3,384) and torch.isfinite(reps).all()
+    return reps.cpu().numpy()
+
+def source():
+    d=pd.read_csv(TABLE)
+    g=pd.read_csv(GROUPS)
+    assert d.annotation_id.equals(g.annotation_id)
+    return d.assign(grouped=g.split,parent=g.parent)
+
+def extract():
+    import transformers
+    assert sha(ARCHIVE)==DIGEST.read_text().strip()
+    d=source()
+    meta=dict(model=MODEL,revision=REV,groups=sha(GROUPS),data=sha(TABLE),
+              device='cuda' if torch.cuda.is_available() else 'cpu',code=sha(Path(__file__)),opencv=cv2.__version__,torch=str(torch.__version__),
+              transformers=transformers.__version__,features=['cls','mean','masked'])
+    key=hashlib.sha256(json.dumps(meta,sort_keys=True).encode()).hexdigest()
+    root=Path('data/features')/key
+    root.mkdir(parents=True,exist_ok=True)
+    (root/'meta.json').write_text(json.dumps(meta,indent=2))
+    net=encoder('cuda' if torch.cuda.is_available() else 'cpu')
+    with zipfile.ZipFile(ARCHIVE) as z:
+        for split in ['train','val']:
+reserve,category,species,crops,shared_image,new,test,train,val
+development,known_genus,32,1785,1785,0,354,1023,408
+development,novel_genus,18,913,910,3,171,645,94
+final,known_genus,32,1604,1604,0,330,982,292
+final,novel_genus,13,509,509,0,123,289,97
+
+codex
+The saved records confirm Phase 2 is complete, including P2-00. P3-06 passed the epoch 1 reload check. Colab listed no runtime and couldn’t allocate a free T4. I’ll keep training queued and use the frozen encoder to evaluate rare species with separate support and query sources.
+exec
+/bin/bash -lc 'export PATH=/tmp/diaenv/bin:$PATH; export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 HF_HOME=$PWD/data/huggingface; test ! -e overnight/STOP && cat overlaps.py | head -55; python - <<'"'PY'
+import pandas as pd,zipfile
+from frozen import source
+u=pd.read_csv('manifests/unknown-d100-v1.csv').query(\"reserve=='development'\")
+u['split']=u.parent.map(source().set_index('parent').grouped.to_dict())
+print(pd.crosstab(u.species,u.split).query('train>=10 and val>=1'))
+with zipfile.ZipFile('data/ude.zip') as z: print([n for n in z.namelist() if 'Subset_n50/' in n and n.endswith('.csv')][:4])
+PY
+cat reports/P3-00*/review.md | head -16; head -1 manifests/parent-nested42.csv; ls tests; cat overnight/6h.md | head -8" in /home/max/Projects/diatoms
+ succeeded in 3540ms:
+"""Screen bounding boxes in the same image. Chunk offsets are unknown."""
+import cv2
+import numpy as np
+import pandas as pd
+from prepare import TABLE,CACHE
+
+def screen():
+    d=pd.read_csv(TABLE)
+    x=np.load(CACHE,mmap_mode='r')
+    rows=[]
+    for _,a in d.groupby('image_id'):
+        l,t,r,b=a[['bbox_x0','bbox_y0','bbox_x1','bbox_y1']].to_numpy().T.astype(float)
+        area=(r-l)*(b-t)
+        assert (area>0).all()
+        i,j=np.triu_indices(len(a),1)
+        inter=np.maximum(0,np.minimum(r[i],r[j])-np.maximum(l[i],l[j]))*np.maximum(0,np.minimum(b[i],b[j])-np.maximum(t[i],t[j]))
+        iou=inter/(area[i]+area[j]-inter)
+        for k in np.where(iou>=.5)[0]:
+            p,q=a.index[i[k]],a.index[j[k]]
+            rows.append((p,q,d.annotation_id[p],d.annotation_id[q],iou[k],d.split[p]!=d.split[q],d.species[p]==d.species[q]))
+    pairs=pd.DataFrame(rows,columns='p q id1 id2 iou crosses same_label'.split()).sort_values('iou',ascending=False)
+    pairs.to_csv('reports/overlap.csv',index=False)
+    dev=pairs[(d.split.to_numpy()[pairs.p]!='test')&(d.split.to_numpy()[pairs.q]!='test')]
+    print(len(pairs),pairs.crosses.sum(),len(dev))
+    if len(dev)>=8:
+        cv2.imwrite('reports/overlap.png',np.vstack([np.hstack([x[p],x[q]]) for p,q in dev[['p','q']].values[:8]]))
+if __name__=='__main__':
+    screen()
+split                               calibration  test  train  val
+species                                                          
+Amphora copulata                              2     7     15   15
+Amphora ovalis                                0     9     11   11
+Aulacoseira pusilla                           2     6     17    9
+Bacillaria paxillifera                        2    14     26   29
+Craticula molestiformis                       0     1     36    2
+Craticula subminuscula                        0     8     55    7
+Ctenophora pulchella                          0    35     36    5
+Diatoma vulgaris                              9    26     51    4
+Entomoneis paludosa                           0     8     46    4
+Fragilaria rumpens                            3     4     33    7
+Frustulia creuzburgensis                      0     1     34    2
+Frustulia vulgaris                            1     6     17    1
+Gomphonema parvulius                          0    17     13    3
+Gomphonema tergestinum                        2    13     38    4
+Gomphonema utae                               2     8     10   73
+Gyrosigma sciotense                           0    13     13    2
+Halamphora montana                            1     6     59    5
+Halamphora veneta                             1     2     41    1
+Hippodonta capitata                           0    15     35    3
+Humidophila brekkaensis                       2     6     30   11
+Luticola rotunda                              0     7     33   11
+Navicula caterva                              3    19     55    4
+Navicula trivialis                            0     3     33    6
+Nitzschia acicularis                          2    15     45   18
+Nitzschia amphibia                            1    15     55    9
+Nitzschia intermedia                          4    14     44   13
+Nitzschia linearis                            0     6     33    7
+Nitzschia perminuta                           1    12     25    6
+Nitzschia pusilla                             0    24     38   17
+Nitzschia recta                               8     7     65   16
+Odontidium mesodon                            2     2     20   22
+Parlibellus protracta = protractus            0     8     16    2
+Planothidium caputium                        21    15     39    9
+Planothidium hauckianum                      12     6     16   19
+Platessa conspicua                            0    11     12    4
+Rhoicosphenia lacustris                      17    12     26   12
+Sellaphora saugerresii                        1     4     84    8
+Ulnaria acus                                  0     7     44    5
+['UDE Diatoms in the Wild 2024-Subset_n50/UDE Diatoms in the Wild 2024-Subset_n50/UDE_Diatoms_in_the_Wild_2024.subset_n50_test.csv', 'UDE Diatoms in the Wild 2024-Subset_n50/UDE Diatoms in the Wild 2024-Subset_n50/UDE_Diatoms_in_the_Wild_2024.subset_n50_train.csv', 'UDE Diatoms in the Wild 2024-Subset_n50/UDE Diatoms in the Wild 2024-Subset_n50/UDE_Diatoms_in_the_Wild_2024.subset_n50_val.csv']
+# Grouped validation review
+
+[Gallery](gallery.png) columns show query, nearest training example of the annotated species, nearest training example of the predicted species and unrestricted nearest training example. Rows match [the ID table](gallery.csv). Distances use DINOv2 CLS cosine similarity. No training parent occurs in validation.
+
+| Query | Visual review at 96 px |
+|---|---|
+| 14870998 | Similar curved outlines and paired dark edges across both species. Orientation differs. |
+| 12749356 | Low contrast and similar fine markings. Speckled material at right. |
+| 14924501 | Partial neighboring valve at lower left. Both candidates have a comparable narrow outline. |
+| 13154983 | Debris above and below query. The unrestricted match also shows clutter. |
+| 14206558 | Both candidates have an oval outline. The true neighbor shows a more similar central pattern. |
+| 13891414 | Both species show circular outlines. The predicted neighbor has less distinct radial detail. |
+| 16090023 | Long pale valves with faint texture, visually similar silhouettes. |
+| 17673472 | Clutter on right and below. The unrestricted match also shows nearby material. |
+
+These are hypotheses from one example per frequent confusion, with no label corrections or inference of causality. Review native-resolution texture and debris with an identifier before deciding on a mask or morphology study.
+annotation_id,species,1,5,10,25,50,100
+__pycache__
+test_calibration.py
+test_partitions.py
+test_phase2.py
+test_preview.py
+test_shift.py
+
+exec
+/bin/bash -lc 'export PATH=/tmp/diaenv/bin:$PATH; export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 HF_HOME=$PWD/data/huggingface; test ! -e overnight/STOP && cat > fewshot.py <<'"'PY'
+\"\"\"P6-C development episodes. Frozen external encoder, no adaptation.\"\"\"
+from pathlib import Path
+import hashlib
+import json
+import zipfile
+import cv2
+import numpy as np
+import pandas as pd
+from frozen import ARCHIVE, GROUPS, REV, encode, encoder, source, sha
+
+OUT = Path('reports/P6-C-dev-s42')
+U = Path('manifests/unknown-d100-v1.csv')
+
+
+def eligible():
+    d = source()
+    u = pd.read_csv(U).query(\"reserve=='development'\").copy()
+    assert not set(d.species) & set(u.species)
+    assert d.groupby('parent').grouped.nunique().max() == 1
+    u['split'] = u.parent.map(d.set_index('parent').grouped.to_dict())
+    u = u[u.split.isin(['train','val'])]
+    counts = pd.crosstab(u.species, u.split)
+    names = counts.query('train>=10 and val>=1').index
+    a = u[u.species.isin(names)].reset_index(drop=True)
+    assert a.annotation_id.is_unique and a.pixel_sha256.is_unique
+    for key in ['image_id','parent']:
+        assert a.groupby(key).split.nunique().max() == 1
+    return a
+
+
+def features(a):
+    OUT.mkdir(exist_ok=True)
+    key = hashlib.sha256((REV+sha(Path('frozen.py'))+sha(U)+sha(GROUPS)).encode()).hexdigest()
+    folder = Path('data/episodes')/key
+    folder.mkdir(parents=True, exist_ok=True)
+    net = None
+    chunks = []
+    with zipfile.ZipFile(ARCHIVE) as z:
+        for start in range(0,len(a),32):
+            if Path('overnight/STOP').exists():
+                raise SystemExit()
+            part = a.iloc[start:start+32]
+            dest = folder/f'{start}.npz'
+            if not dest.exists():
+                if net is None:
+                    net = encoder('cpu')
+                ims = [cv2.imdecode(np.frombuffer(z.read(p),np.uint8),0) for p in part.path]
+                assert all(hashlib.sha256(im.tobytes()).hexdigest()==h
+                           for im,h in zip(ims,part.pixel_sha256))
+                tmp = dest.with_suffix('.tmp.npz')
+                np.savez(tmp,x=encode(net,ims)[:,0],ids=part.annotation_id.to_numpy())
+                tmp.replace(dest)
+            with np.load(dest) as f:
+                assert np.array_equal(f['ids'],part.annotation_id)
+                chunks.append(f['x'])
+    x = np.vstack(chunks)
+    assert x.shape==(len(a),384) and np.isfinite(x).all()
+    return x/np.linalg.norm(x,axis=1,keepdims=True)
+
+
+if __name__=='__main__':
+    a = eligible()
+    print(len(a),a.species.nunique(),flush=True)
+    features(a)
+PY
+python fewshot.py" in /home/max/Projects/diatoms
+mcp: colab/list_runtimes started
+mcp: colab/list_runtimes (completed)
+exec
+/bin/bash -lc 'export PATH=/tmp/diaenv/bin:$PATH; export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 HF_HOME=$PWD/data/huggingface; test ! -e overnight/STOP && cat retrieval.py | head -70; cat /tmp/dia_remote.py | grep -E '"'"'^def |argparse|sys.argv'"' ; ls data/episodes/* | wc -l; zcat manifests/d100-v1.csv.gz | head -1; sed -n '178,191p;279,298p' PLAN.md" in /home/max/Projects/diatoms
+ succeeded in 0ms:
+"""Evaluate frozen vectors without exposing other partitions to retrieval."""
+import json
+import hashlib
+from pathlib import Path
+import sys
+import numpy as np
+import pandas as pd
+import torch
+from frozen import source, GROUPS, REV, sha
+from metrics import metrics
+
+def read(root):
+    meta=json.loads((root/'meta.json').read_text())
+    assert hashlib.sha256(json.dumps(meta,sort_keys=True).encode()).hexdigest()==root.name
+    assert meta['revision']==REV and meta['groups']==sha(GROUPS)
+    d=source()
+    frames=[]
+    arrays=[]
+    for split in ['train','val']:
+        a=d[d.grouped==split]
+        parts=[]
+        for i in range(0,len(a),512):
+            p=root/f'{split}-{i}.npz'
+            with np.load(p) as f:
+                assert f['key']==root.name and f['split']==split
+                assert np.array_equal(a.annotation_id.iloc[i:i+512],f['ids'])
+                parts.append(f['features'])
+        x=np.concatenate(parts)
+        assert x.shape==(len(a),3,384) and np.isfinite(x).all()
+        frames.append(a)
+        arrays.append(x)
+    assert not set(frames[0].parent)&set(frames[1].parent)
+    return *frames,*arrays
+
+def votes(indices,labels,n,k):
+    # Ties by first occurrence. Unvoted classes ordered by nearest centroid separately.
+    out=np.zeros((len(indices),n))
+    for j in range(k):
+        out[np.arange(len(out)),labels[indices[:,j]]]+=1+2.**(-j-1)
+    return out
+
+def evaluate(root):
+    train,val,x,v=read(root)
+    meta=json.loads(Path('manifests/parent-train-v1.json').read_text())
+    labels=pd.Index(meta['labels'])
+    a,y=labels.get_indexer(train.species),labels.get_indexer(val.species)
+    assert min(a.min(),y.min())>=0
+    counts=np.bincount(a)
+    assert counts.tolist()==meta['counts']
+    out=Path('reports/P4-01')/root.name
+    out.mkdir(parents=True,exist_ok=True)
+    summary={}
+    for j,rep in enumerate(['cls','mean','masked']):
+        if Path('overnight/STOP').exists():
+            return
+        norm=torch.nn.functional.normalize
+        bank=norm(torch.from_numpy(x[:,j]))
+        q=norm(torch.from_numpy(v[:,j]))
+        centers=norm(torch.stack([bank[a==i].mean(0) for i in range(len(labels))]))
+        cosine=(q@centers.T).numpy()
+        scores={'centroid':cosine}
+        hits=[]
+        for b in q.split(256):
+            if Path('overnight/STOP').exists():
+                return
+            hits.append((b@bank.T).topk(15))
+        ix=torch.cat([h.indices for h in hits]).numpy()
+        sim=torch.cat([h.values for h in hits]).numpy()
+        for k in (1,5,15):
+            scores[f'k{k}']=votes(ix,a,len(labels),k)+cosine*1e-7
+def launch(recipe,action,seed=42):
+0
+split,label,cutout_filename,path,annotation_id,type,genus,species,subspecies,annotator,bbox_x0,bbox_y0,bbox_x1,bbox_y1,shape,points,image_id,image_filename,subset,height,width,pixel_sha256
+
+gzip: stdout: Broken pipe
+- [ ] If a model exceeds T4 memory, use mixed precision, smaller microbatches and accumulation. Record BatchNorm behavior since accumulation does not reproduce large-batch statistics.
+
+**Exit** — Select a strong model and a low-cost alternative using grouped validation macro F1, top-3, latency and memory. Document how much pretraining and resolution contributed to each comparison.
+
+## Phase 5 · Diatom morphology and inductive biases
+
+Choose one study based on Phase 3 errors. Each study starts from the same reference checkpoint or recipe and names the property it aims to isolate.
+
+### P5-A · Augmentation and rotation symmetry
+
+| Transform | First trial | What to check |
+|---|---|---|
+| Quarter-turns | Uniform 0°, 90°, 180°, 270° | Exact rotations without interpolation |
+| Continuous rotation | Uniform angle with padding to preserve tips | Interpolation artifacts, scale and clipped ends |
+
+## Phase 8 · Practical identification assistant
+
+- [ ] Confirm whether the intended input is a single isolated valve, a manually cropped region or a full field. Collect representative examples with permission and record the target device and available calibration.
+- [ ] Export a versioned bundle with checkpoint, preprocessing, label order, taxonomy mapping, calibration, threshold and optional training-only retrieval index.
+- [x] Implement one prediction function shared by the evaluation script and interface. Test grayscale and RGB input, unsupported formats, corrupt files, tiny crops and missing scale metadata.
+- [ ] Build a local demo showing the query, top three candidates with an expandable top five, similar labeled references, genus, review status and verified species guide links. Include a clear indication of the supported species list.
+- [ ] Check reference-image reuse terms before redistributing examples. Keep user uploads local by default. Record expert corrections only with consent and keep final evaluation data separate.
+- [ ] Compare exported predictions with the original PyTorch model on fixed examples. Measure time to first prediction, steady-state latency and memory on the actual device.
+- [ ] Run a small independent user evaluation. Record whether the correct species appears in the shortlist, time to identification, frequency of expert overrides and failure modes. Report sample size and uncertainty.
+- [x] Write a model card covering intended use, supported taxa, imaging assumptions, source overlap, external performance, class imbalance, uncertainty and known failures.
+
+**Exit** — A reproducible local demonstration with independent results or an explicit statement that external validation is pending.
+
+## Phase 9 · Optional full-field segmentation
+
+Start only if the intended workflow needs automatic extraction or Phase 5 shows a strong benefit from background removal.
+
+1. Obtain representative full fields and review annotation permissions. Split by slide before generating tiles. Keep neighboring and overlapping tiles together.
+2. Annotate a pilot set of masks. Separate true contours from weak boxes and coarse polygons. Compare thresholding and connected components with a U-Net trained using Dice plus binary cross-entropy.
+
+exec
+/bin/bash -lc 'export PATH=/tmp/diaenv/bin:$PATH; export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 HF_HOME=$PWD/data/huggingface; test ! -e overnight/STOP && ls data/episodes/* | wc -l; cat > expansion.py <<'"'PY'
+\"\"\"Audit nested releases by annotation. Keep both novelty reserves out of training.\"\"\"
+import zipfile
+from pathlib import Path
+import pandas as pd
+from frozen import source, ARCHIVE
+from partitions import parent
+
+def audit():
+    d = source()
+    u = pd.read_csv('manifests/unknown-d100-v1.csv')
+    base = pd.concat([d,u],ignore_index=True).set_index('annotation_id',verify_integrity=True)
+    assert base.pixel_sha256.is_unique
+    previous = set(d.annotation_id)
+    rows = []
+    with zipfile.ZipFile(ARCHIVE) as z:
+        for n in (50,25):
+            paths = [p for p in z.namelist() if f'Subset_n{n}/' in p]
+            png = {Path(p).name:p for p in paths if p.endswith('.png')}
+            x = pd.concat([pd.read_csv(z.open(p),keep_default_na=False)
+                           for p in paths if p.endswith('.csv')],ignore_index=True)
+            assert len(png)==len(x) and x.annotation_id.is_unique and x.cutout_filename.is_unique
+            assert previous <= set(x.annotation_id) <= set(base.index)
+            ref = base.loc[x.annotation_id].reset_index()
+            for key in ['species','image_id','cutout_filename','image_filename','bbox_x0','bbox_y0','bbox_x1','bbox_y1']:
+                assert (x[key]==ref[key]).all(), key
+            x['path'] = x.cutout_filename.map(png)
+            assert x.path.str.split('/').str[-2].eq(x.species).all()
+            x['parent'] = parent(x.image_filename)
+            assert x.parent.equals(ref.parent)
+            x['grouped'] = x.parent.map(d.set_index('parent').grouped.to_dict()).fillna('unassigned')
+            x['reserve'] = ref.reserve.fillna('D100')
+            x['eligible_train'] = (x.reserve=='D100') & (x.grouped=='train')
+            added = x[~x.annotation_id.isin(previous)]
+            rows.append(dict(version=n,total=len(x),species=x.species.nunique(),shared=len(previous),
+                             added=len(added),added_species=added.species.nunique(),
+                             development=sum(added.reserve=='development'),final=sum(added.reserve=='final'),
+                             unassigned=sum(x.grouped=='unassigned'),train=sum(x.eligible_train)))
+            x.to_csv(f'manifests/d{n}-audit.csv.gz',index=False,compression=dict(method='gzip',mtime=0))
+            previous = set(x.annotation_id)
+    assert previous==set(base.index)
+    pd.DataFrame(rows).to_csv('reports/expansion.csv',index=False)
+    print(rows)
+
+if __name__=='__main__':
+    audit()
+PY
+python expansion.py" in /home/max/Projects/diatoms
+exec
+/bin/bash -lc "date -u; ls data/episodes/* | wc -l; grep -n 'T4\\|training' overnight/task.md | cut -c1-230" in /home/max/Projects/diatoms
+ succeeded in 0ms:
+Wed Dec 16 14:47:09 UTC 2026
+10
+3:Check for existing active workers, Colab sessions and artifacts before starting. Reuse the available free Colab T4 for training. Monitor or resume existing jobs, one training run at a time. Preserve unrelated sessions and user w
+
+ succeeded in 9053ms:
+8
+/home/max/Projects/diatoms/expansion.py:11: Pandas4Warning: The 'verify_integrity' keyword in DataFrame.set_index is deprecated and will be removed in a future version. Directly check the result.index.is_unique instead.
+  base = pd.concat([d,u],ignore_index=True).set_index('annotation_id',verify_integrity=True)
+[{'version': 50, 'total': 70567, 'species': 144, 'shared': 67594, 'added': 2973, 'added_species': 43, 'development': 1752, 'final': 1221, 'unassigned': 1, 'train': 41352}, {'version': 25, 'total': 72405, 'species': 196, 'shared': 70567, 'added': 1838, 'added_species': 52, 'development': 946, 'final': 892, 'unassigned': 3, 'train': 41352}]
+
+codex
+The release audit found 43 additional species in D50 and 52 more in D25. All fall within the existing novelty reserves, so I’ve kept them out of classifier training. For the few-shot study, 38 development species have at least ten support crops and a query from a separate parent.
+exec
+/bin/bash -lc 'export PATH=/tmp/diaenv/bin:$PATH; export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 HF_HOME=$PWD/data/huggingface; test ! -e overnight/STOP && sed -i "s/,verify_integrity=True//;s/assert base.pixel_sha256/assert base.index.is_unique and base.pixel_sha256/" expansion.py
+cat > /tmp/dia6note <<'"'EOF'
+
+#### P6-C-audit · 6h slot
+P2-00 and 14 other official runs recorded in reports/comparison.md. P3-06-d100v1-s42 epoch 1 inventory and fixed-batch reload passed. No other worker or assigned Colab runtime at slot start. Free standard T4 request unsuccessful. Follow RESUME.md step 3 onward after rechecking availability. P4-01 heads remain queued.
+Run python expansion.py with /tmp/diaenv/bin on PATH. reports/expansion.csv and manifests/d{50,25}-audit.csv.gz verify nested annotation IDs, image IDs, coordinates, crop names and species against D100 and reserved metadata. D50 added 2,973 crops across 43 species, D25 another 1,838 across 52. Three D25 crops lack a grouped assignment. No new trainable labels under the frozen D100 reserve policy. Audit only, no independent rehash of shared PNGs or expanded classifier. Next evaluate frozen CLS on 500 seeded 10-way development episodes with one query per species and nested 1/5/10 supports from different parents than the queries.
+EOF
+for f in PLAN.md overnight/STATUS.md; do cat /tmp/dia6note >> \""'$f"; done
+sed -i '"'/"'^if __name__/,$d'"' fewshot.py
+cat >> fewshot.py <<'PY'
+def normalize(x):
+    return x/np.linalg.norm(x,axis=-1,keepdims=True)
+
+
+def similarities(q,bank):
+    # [class, shot, dimension], rank distinct labels even for nearest neighbor.
+    return {'centroid':q@normalize(bank.mean(1)).T,
+            'nearest':(q@bank.reshape(-1,bank.shape[-1]).T).reshape(len(q),len(bank),-1).max(2)}
+
+
+def sample(a,rng):
+    names = rng.choice(sorted(a.species.unique()),10,replace=False)
+    support,query = [],[]
+    for name in names:
+        g = a[a.species==name]
+        support.append(rng.choice(g.index[g.split=='train'],10,replace=False))
+        query.append(rng.choice(g.index[g.split=='val']))
+    return np.array(support),np.array(query)
+
+
+def evaluate(a,x,root):
+    from retrieval import read
+    train,_,t,_ = read(root)
+    labels = sorted(train.species.unique())
+    assert len(labels)==101 and set(labels).isdisjoint(a.species)
+    bank = normalize(t[:,0])
+    centers = normalize(np.stack([bank[train.species==s].mean(0) for s in labels]))
+    rng = np.random.default_rng(42)
+    records,draws = [],[]
+    ids = a.annotation_id.to_numpy()
+    for i in range(500):
+        if Path('overnight/STOP').exists():
+            raise SystemExit()
+        support,query = sample(a,rng)
+        draws.append(ids[np.column_stack([query,support])])
+        q = x[query]
+        # Append just the first novel class to the original centroid gallery.
+        known = q[0]@centers.T
+        for k in [1,5,10]:
+            for method,scores in similarities(q,x[support[:,:k]]).items():
+                order = np.argsort(-scores,axis=1,kind='stable')
+                rank = 1+np.argmax(order==np.arange(10)[:,None],axis=1)
+                records.append((i,k,method,10,(rank==1).mean(),(rank<=3).mean()))
+                if method=='centroid':
+                    r = 1+int(np.sum(known>=scores[0,0]))
+                    records.append((i,k,'add_one',102,float(r==1),float(r<=3)))
+    np.save(OUT/'draws.npy',draws)
+    a[['annotation_id','species','parent','split']].to_csv(OUT/'pool.csv',index=False)
+    df = pd.DataFrame(records,columns='episode shot method ways top1 top3'.split())
+    df.to_csv(OUT/'episodes.csv',index=False)
+    summary = df.groupby(['ways','method','shot'])[['top1','top3']].agg(['mean','std'])
+    summary.to_csv(OUT/'summary.csv')
+    print(summary)
+
+
+if __name__=='__main__':
+    import sys
+    a = eligible()
+    evaluate(a,features(a),Path(sys.argv[1]))
+PY
+ls data/episodes/* | wc -l; date -u; cat reports/expansion.csv; cat tests/test_shift.py | head -20" in /home/max/Projects/diatoms
+ succeeded in 0ms:
+19
+Wed Dec 16 14:47:34 UTC 2026
+version,total,species,shared,added,added_species,development,final,unassigned,train
+50,70567,144,67594,2973,43,1752,1221,1,41352
+25,72405,196,70567,1838,52,946,892,3,41352
+import unittest
+import numpy as np
+from shift import bootstrap
+from retrieval import votes
+from frozen import source
+
+class Shift(unittest.TestCase):
+    def test_group_calibration(self):
+        d=source()
+        self.assertEqual(d.groupby('parent').grouped.nunique().max(),1)
+        self.assertEqual(d.groupby('grouped').size().to_dict(),
+            {'train':41352,'val':10755,'calibration':2751,'test':12736})
+        self.assertEqual(d[d.grouped=='val'].species.nunique(),101)
+    def test_resampling(self):
+        r=np.array([[0,1],[0,1],[1,0],[1,0]])
+        a,b=bootstrap(np.array([0,0,1,1]),[r,r[:,::-1]],['a','a','b','b'],2,50)
+        np.testing.assert_allclose(a,1)
+        np.testing.assert_allclose(b[:,0],0)
+        np.testing.assert_allclose(b[:,1],1)
+    def test_votes(self):
+
+mcp: colab/get_subscription started
+mcp: colab/get_subscription (completed)
+mcp: colab/list_runtime_specs started
+mcp: colab/list_runtime_specs (completed)
+mcp: colab/list_runtimes started
+mcp: colab/list_runtimes (completed)
+exec
+/bin/bash -lc 'export PATH=/tmp/diaenv/bin:$PATH; export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 HF_HOME=$PWD/data/huggingface; test ! -e overnight/STOP && grep -A21 '"'"'^def predict'"\\|"'^def transform'"\\|"'^def load_best'"' phase2.py; head -3 reports/P3-00*/gallery.csv; ls data/episodes/* | wc -l; cat /sys/fs/cgroup/cpu.max; cat /sys/fs/cgroup/memory.max" in /home/max/Projects/diatoms
+ exited 1 in 0ms:
+def transform(x, c, meta, augment=False):
+    if augment and c['augment']=='quarter':
+        k = torch.randint(4,(len(x),),device=x.device)
+        x = torch.stack([x.rot90(i,(-2,-1)) for i in range(4)],1)[torch.arange(len(x),device=x.device),k]
+    x = x.float()/255
+    if c['norm']=='imagenet':
+        mean = x.new_tensor([.485,.456,.406])[:,None,None]
+        std = x.new_tensor([.229,.224,.225])[:,None,None]
+        return (x-mean)/std
+    return (x-meta['mean'])/meta['std']
+
+
+def dataset(meta, split, device):
+    df = pd.read_csv(TABLE,keep_default_na=False)
+    df = df[df.split==split]
+    pixels = np.load(CACHE,mmap_mode='r')
+    x = torch.from_numpy(pixels[df.index.to_numpy()]).unsqueeze(1)
+    if device=='cuda' and torch.cuda.mem_get_info()[0] > x.numel()+4*2**30:
+        x = x.cuda()
+    y = torch.tensor(pd.Index(meta['labels']).get_indexer(df.species),device=device)
+    assert y.min() >= 0
+    return x,y,df
+--
+def predict(net, x, c, meta, turn=0):
+    net.eval()
+    device = next(net.parameters()).device
+    with torch.autocast('cuda',enabled=device.type=='cuda'):
+        return torch.cat([net(transform(b.to(device).rot90(turn,(-2,-1)),c,meta)).float()
+                          for b in x.split(c['batch'])])
+
+
+def snapshot(net,opt,sched,scaler,gen):
+    return dict(model=net.state_dict(),optimizer=opt.state_dict(),scheduler=sched.state_dict(),
+                scaler=scaler.state_dict(),python=random.getstate(),numpy=np.random.get_state(),
+                cpu=torch.get_rng_state(),cuda=torch.cuda.get_rng_state_all(),sampler=gen.get_state())
+
+
+def restore(state,net,opt,sched,scaler,gen):
+    net.load_state_dict(state['model'])
+    opt.load_state_dict(state['optimizer'])
+    sched.load_state_dict(state['scheduler'])
+    scaler.load_state_dict(state['scaler'])
+    random.setstate(state['python'])
+    np.random.set_state(state['numpy'])
+    torch.set_rng_state(state['cpu'])
+--
+def load_best(folder,device):
+    best = torch.load(folder/'best.pt',map_location='cpu',weights_only=True)
+    net = model_for(best['config']).to(device)
+    net.load_state_dict(best['model'])
+    scores = fixed_scores(net,best["fixed"],best["config"],best["meta"])
+    torch.testing.assert_close(scores.cpu(),best['scores'],rtol=.001,atol=.001)
+    return net,best
+
+
+def run(folder,c,meta,smoke,limit):
+    import google.colab
+    assert torch.cuda.get_device_name() in ('Tesla T4','NVIDIA T4')
+    folder.mkdir(parents=True,exist_ok=True)
+    if (folder/'validation.json').exists():
+        raise SystemExit('Already evaluated')
+    gen = seed_all(c['seed'])
+    x,y,_ = dataset(meta,'train','cuda')
+    vx,vy,_ = dataset(meta,'val','cuda')
+    if smoke:
+        # Sorted paths can be entirely one species. Use diverse examples.
+        ids = torch.randperm(len(y),generator=gen)[:16]
+        x,y = x[ids],y[ids]
+query,truth,predicted,count,within_genus,true_neighbor,pred_neighbor,nearest
+14870998,Achnanthidium jackii,Achnanthidium minutissimum,204,True,13656941,14096363,13656941
+12749356,Nitzschia soratensis,Nitzschia inconspicua,106,True,13776246,14649853,14649853
+21
+cat: /sys/fs/cgroup/cpu.max: No such file or directory
+cat: /sys/fs/cgroup/memory.max: No such file or directory
+
+mcp: colab/create_runtime started
+mcp: colab/create_runtime (failed)
+exec
+/bin/bash -lc 'export PATH=/tmp/diaenv/bin:$PATH; export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 HF_HOME=$PWD/data/huggingface; test ! -e overnight/STOP && cat > tests/test_fewshot.py <<'"'PY'
+import unittest
+import numpy as np
+from fewshot import eligible, sample, similarities
+
+
+class Episodes(unittest.TestCase):
+    def test_disjoint(self):
+        a = eligible()
+        s,q = sample(a,np.random.default_rng(42))
+        self.assertEqual(len(set(s.flatten())),100)
+        self.assertFalse(set(a.parent[s.flatten()]) & set(a.parent[q]))
+        self.assertEqual(a.species[q].nunique(),10)
+        self.assertTrue((a.reserve=='development').all())
+        self.assertTrue((a.species.to_numpy()[s]==a.species.to_numpy()[q,None]).all())
+
+    def test_rank(self):
+        x = np.eye(3)
+        scores = similarities(x,np.repeat(x[:,None],5,axis=1))
+        for m in scores.values():
+            np.testing.assert_allclose(m,x)
+PY
+python -m unittest discover -s tests -v > reports/tests-6h.log 2>&1; tail -8 reports/tests-6h.log" in /home/max/Projects/diatoms
+ succeeded in 9433ms:
+test_votes (test_shift.Shift.test_votes) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 6.240s
+
+OK
+/tmp/tmp7van57x4/example.tar 000320f1176cf38b19cf3131c2eb58de606499ace6fdc669c9e1a280b2503f41
+Verified 1 files
+
+exec
+/bin/bash -lc 'export PATH=/tmp/diaenv/bin:$PATH; export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 HF_HOME=$PWD/data/huggingface; test ! -e overnight/STOP && cat > attribution.py <<'"'PY'
+\"\"\"Matched gallery diagnostics on grouped validation, without fitting or relabeling.\"\"\"
+from pathlib import Path
+import zipfile
+import cv2
+import numpy as np
+import pandas as pd
+import torch
+from phase2 import transform, predict, load_best
+from frozen import fit, encoder, source, ARCHIVE
+from prepare import CACHE
+
+
+def occlude(x):
+    assert x.shape==(96,96)
+    out = np.repeat(x[None],36,axis=0)
+    for k,im in enumerate(out):
+        i,j = divmod(k,6)
+        im[i*16:i*16+16,j*16:j*16+16] = round(x.mean())
+    return torch.from_numpy(out)[:,None]
+
+
+def maps(net,best,x,target):
+    c,m = best['config'],best['meta']
+    activation = []
+    hook = net.layer4.register_forward_hook(lambda mod,args,out: activation.append(out))
+    try:
+        scores = net(transform(torch.from_numpy(x.copy())[None,None],c,m))
+    finally:
+        hook.remove()
+    assert scores.argmax(1).item()==target
+    f = activation[0]
+    gradient, = torch.autograd.grad(scores[0,target],f)
+    cam = (gradient.mean((2,3),keepdim=True)*f.detach()).sum(1).relu()[0]
+    drop = scores.detach()[0,target]-predict(net,occlude(x),c,m)[:,target]
+    return f.detach()[0].abs().mean(0).numpy(),cam.numpy(),drop.reshape(6,6).numpy()
+
+
+@torch.inference_mode()
+def attention(net,im):
+    x = torch.from_numpy(fit(im)[0])[None,None].float()/255
+    x = (x-x.new_tensor([.485,.456,.406])[:,None,None])/x.new_tensor([.229,.224,.225])[:,None,None]
+    w = net(pixel_values=x,output_attentions=True).attentions[-1]
+    return w[0,:,0,1:].mean(0).reshape(16,16).numpy()
+
+
+def tile(a):
+    p = cv2.normalize(a,None,0,255,cv2.NORM_MINMAX).astype(np.uint8)
+    return cv2.applyColorMap(cv2.resize(p,(144,144),interpolation=cv2.INTER_NEAREST),cv2.COLORMAP_INFERNO)
+
+
+def run(name):
+    folder = Path('reports')/name
+    gallery = pd.read_csv(folder/'gallery.csv')
+    net,best = load_best(Path('runs')/name,'cpu')
+    net.eval()
+    din = encoder('cpu')
+    din.set_attn_implementation('eager')
+    d = source().query(\"grouped=='val'\")
+    pixels = np.load(CACHE,mmap_mode='r')
+    panels,results,raw = [],[],[]
+    with zipfile.ZipFile(ARCHIVE) as z:
+        for r in gallery.itertuples():
+            if Path('overnight/STOP').exists():
+                return
+            i, = d.index[d.annotation_id==r.query]
+            x = pixels[i]
+            im = cv2.imdecode(np.frombuffer(z.read(d.path[i]),np.uint8),0)
+            f,cam,drop = maps(net,best,x,best['meta']['labels'].index(r.predicted))
+            att = attention(din,im)
+            cam6 = cv2.resize(cam,(6,6),interpolation=cv2.INTER_LINEAR)
+            att6 = cv2.resize(att,(6,6),interpolation=cv2.INTER_AREA)
+            def effect(m):
+                return drop.flatten()[np.argsort(m,axis=None)[-6:]].mean()
+            results.append([r.query,effect(cam6),effect(att6),drop.mean(),drop.max(),
+                            (drop>0).mean()])
+            raw.append((f,cam,att,drop))
+            gray = cv2.cvtColor(cv2.resize(x,(144,144)),cv2.COLOR_GRAY2BGR)
+            panels.append(np.hstack([gray,tile(f),tile(cam),tile(att),tile(drop)]))
+    assert cv2.imwrite(str(folder/'attribution.png'),np.vstack(panels))
+    np.savez(folder/'attribution.npz',**dict(zip(['feature','cam','attention','drop'],map(np.stack,zip(*raw)))))
+    df = pd.DataFrame(results,columns='query cam6 attention6 all maximum fraction_positive'.split())
+    df.to_csv(folder/'attribution.csv',index=False)
+    print(df,df.iloc[:,1:].mean())
+
+
+if __name__=='__main__':
+    import sys
+    run(sys.argv[1])
+PY
+tail -8 reports/tests-6h.log; ls data/episodes/* | wc -l; python attribution.py P3-00-d100v1-s42" in /home/max/Projects/diatoms
+exec
+/bin/bash -lc 'export PATH=/tmp/diaenv/bin:$PATH; export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 HF_HOME=$PWD/data/huggingface; test ! -e overnight/STOP && date -u; ls data/episodes/*|wc -l; cat efficiency.py; cat plot_confidence.py | head -60; cat reports/P3-00*/confidence/results.json | head -20; ls -l overnight/STOP' in /home/max/Projects/diatoms
+ exited 2 in 0ms:
+Wed Dec 16 14:48:24 UTC 2026
+35
+"""Nested cosine centroid diagnostics. Frozen encoder uses no labels here."""
+import sys
+from pathlib import Path
+import pandas as pd
+import numpy as np
+import torch
+from retrieval import read
+from metrics import metrics
+
+def curve(root):
+    train,val,x,v=read(root)
+    labels=pd.Index(sorted(train.species.unique()))
+    a=labels.get_indexer(train.species)
+    y=labels.get_indexer(val.species)
+    sub=pd.read_csv('manifests/parent-nested42.csv').set_index('annotation_id').loc[train.annotation_id]
+    assert np.array_equal(sub.species,train.species)
+    rows=[]
+    normalize=torch.nn.functional.normalize
+    bank=normalize(torch.tensor(x[:,0]))
+    q=normalize(torch.tensor(v[:,0]))
+    for pct in ['10','100','1','5','25','50']:
+        keep=sub[pct].to_numpy()==1
+        c=normalize(torch.stack([bank[(a==i)&keep].mean(0) for i in range(len(labels))]))
+        m=metrics(y,(q@c.T).numpy(),np.bincount(a))
+        rows.append(dict(pct=int(pct),examples=int(keep.sum()),fraction=keep.mean(),
+            top3=m['top3'],macro_f1=m['macro_f1'],rare=m['rare']['recall']))
+    tab=pd.DataFrame(rows).sort_values('pct')
+    tab.to_csv(Path('reports/P4-01')/root.name/'nested.csv',index=False)
+    print(tab)
+if __name__=='__main__':
+    curve(Path(sys.argv[1]))
+import json
+import sys
+from pathlib import Path
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+import pandas as pd
+import numpy as np
+
+def plot(root):
+    m=json.loads((root/'results.json').read_text())
+    fig,axes=plt.subplots(2,3,figsize=(13,8),layout='constrained')
+    fig.suptitle('Grouped validation  /  '+m['run']+'  /  exploratory review',fontsize=17)
+    ax=axes[0,0]
+    ax.plot([0,1],[0,1],'--',color='0.7')
+    for key,color in [('raw','#BA543B'),('scaled','#007568')]:
+        a=m[key]
+        keep=np.array(a['n'])>0
+        ax.plot(np.array(a['confidence'])[keep],np.array(a['accuracy'])[keep],'o-',color=color,
+                label=f"{key}  ECE {a['ece']:.3f}",markersize=4)
+    ax.set(title='Reliability · 15 equal-width bins',xlabel='Confidence',ylabel='Accuracy')
+    palette={'msp':'#007568','energy':'#BA543B','entropy':'#5759AA','distance':'#9E6800'}
+    for j,(key,g) in enumerate(sorted(m['groups'].items())):
+        title=('Known genus' if key=='known_genus' else 'Unfamiliar genus')+f" · {g['n']} unknowns"
+        for measure,color in palette.items():
+            d=pd.read_csv(root/f'{key}-{measure}.csv.gz')
+            label='1 − max p' if measure=='msp' else measure
+            axes[0,j+1].plot(d.fpr,d.tpr,color=color,label=f"{label}  {g[measure]['auroc']:.3f}")
+            axes[1,j+1].plot(d.tpr,d.precision,color=color,label=f"{label}  {g[measure]['ap']:.3f}")
+            if j==0:
+                axes[1,0].plot(d.coverage,d.risk,color=color,label=label)
+        axes[0,j+1].plot([0,1],[0,1],'--',color='0.7')
+        axes[0,j+1].set(title=title,xlabel='Known rejection rate',ylabel='Unknown detection rate')
+        axes[1,j+1].axhline(g['distance']['prevalence'],ls='--',color='0.7')
+        axes[1,j+1].set(title='Unknown precision and recall',xlabel='Recall',ylabel='Precision')
+    axes[1,0].set(title='Known-class selective risk',xlabel='Coverage',ylabel='Error among accepted predictions')
+    for ax in axes.flat:
+        ax.set(xlim=(0,1),ylim=(0,1))
+        ax.legend(frameon=False,fontsize=8)
+        ax.spines[['right','top']].set_visible(False)
+    fig.savefig(root/'curves.png',dpi=115)
+
+if __name__=='__main__':
+    plot(Path(sys.argv[1]))
+{
+  "run": "P3-00-d100v1-s42",
+  "weights": "043eaa6ba1c4c5dd2f4f9e000b92203923f1da4ec170afafe81f8a8bdbad8bf8",
+  "temperature": 1.389966552847652,
+  "bins": 15,
+  "raw": {
+    "nll": 1.4087358529552325,
+    "brier": 0.5245742240879221,
+    "ece": 0.07976119349145717,
+    "n": [
+      0,
+      6,
+      108,
+      319,
+      533,
+      632,
+      658,
+      768,
+      743,
+      773,
+ls: cannot access 'overnight/STOP': No such file or directory
+
+ succeeded in 13943ms:
+test_votes (test_shift.Shift.test_votes) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 6.240s
+
+OK
+/tmp/tmp7van57x4/example.tar 000320f1176cf38b19cf3131c2eb58de606499ace6fdc669c9e1a280b2503f41
+Verified 1 files
+33
+      query      cam6  attention6       all   maximum  fraction_positive
+0  14870998 -0.378997   -0.438157 -0.235275  0.431061           0.638889
+1  12749356  1.290989    2.337645  0.530376  3.364089           0.527778
+2  14924501  0.909275    0.627460  0.231176  2.601452           0.527778
+3  13154983  0.833826    1.853307  0.408118  3.415516           0.555556
+4  14206558  0.971476    1.405134  0.443896  3.183707           0.805556
+5  13891414  0.209326    0.164124  0.067988  0.848677           0.750000
+6  16090023  0.506724    0.309454  0.112708  1.490658           0.694444
+7  17673472  0.052133   -0.530358 -0.114982  1.070166           0.444444 cam6                 0.549344
+attention6           0.716076
+all                  0.180501
+maximum              2.050666
+fraction_positive    0.618056
+dtype: float64
+
+exec
+/bin/bash -lc 'export PATH=/tmp/diaenv/bin:$PATH; export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 HF_HOME=$PWD/data/huggingface; test ! -e overnight/STOP && cat calibration.py | head -75; ls data/episodes/* | wc -l; cat > /tmp/dia6note <<'"'EOF'
+
+#### P3-00-d100v1-s42 · matched occlusion
+Run HF_HOME="'$PWD/data/huggingface HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 python attribution.py P3-00-d100v1-s42. See reports/P3-00-d100v1-s42/attribution.{png,csv,npz}. Rows follow gallery.csv. Columns show crop, mean absolute layer 4 response, predicted-class Grad-CAM, frozen DINOv2 last-layer mean CLS attention, and decrease in the reference model'"'s wrong logit when replacing a 16×16 tile with image mean. Brighter values are higher within each panel. Across eight selected validation errors the average drop over all tiles was 0.181, vs 0.549 for the six highest Grad-CAM tiles and 0.716 for the six highest attention tiles per image. In 14924501 attention highlights a neighboring valve at lower left while the largest logit drop is above it. In 14870998 both highlighted sets increased the wrong logit on average when removed. These interventions can introduce artifacts. No general claim of reliance on debris. Repeat on the grouped winner once validated. Next GPU step remains RESUME.md step 3.
+EOF
+for f in PLAN.md overnight/STATUS.md; do cat /tmp/dia6note >> \""'$f"; done' in /home/max/Projects/diatoms
+ succeeded in 0ms:
+"""Development-only calibration utilities. Unknown is the positive class."""
+import numpy as np
+
+def probability(x,temp):
+    z=np.asarray(x,dtype=float)/temp
+    z-=z.max(1,keepdims=True)
+    return np.exp(z)/np.exp(z).sum(1,keepdims=True)
+
+def temperature(x,y):
+    # NLL convex in inverse temperature. Solve its derivative by bisection.
+    x=np.asarray(x,dtype=float)
+    a,b=.01,100.
+    for _ in range(60):
+        beta=(a+b)/2
+        slope=((probability(x,1/beta)*x).sum(1)-x[np.arange(len(y)),y]).mean()
+        if slope>0:
+            b=beta
+        else:
+            a=beta
+    return 1/beta
+
+def calibration(x,y,temp,bins=15):
+    p=probability(x,temp)
+    q=p.max(1)
+    correct=p.argmax(1)==y
+    index=np.minimum((q*bins).astype(int),bins-1)
+    n=np.bincount(index,minlength=bins)
+    conf=np.bincount(index,weights=q,minlength=bins)/n.clip(min=1)
+    acc=np.bincount(index,weights=correct,minlength=bins)/n.clip(min=1)
+    z=np.asarray(x,dtype=float)/temp
+    nll=np.mean(np.logaddexp.reduce(z,axis=1)-z[np.arange(len(y)),y])
+    return dict(nll=float(nll),brier=float(np.mean((p*p).sum(1)-2*p[np.arange(len(y)),y]+1)),
+                ece=float((n*np.abs(conf-acc)).sum()/len(y)),n=n.tolist(),
+                confidence=conf.tolist(),accuracy=acc.tolist())
+
+def anomaly(x,temp):
+    p=probability(x,temp)
+    return {'msp':1-p.max(1),'entropy':-(p*np.log(p.clip(min=1e-300))).sum(1),
+            'energy':-temp*np.logaddexp.reduce(np.asarray(x,dtype=float)/temp,axis=1)}
+
+def curves(known,unknown,correct):
+    # Reject scores >= threshold. Process equal scores together.
+    z=np.r_[known,unknown]
+    if not len(known) or not len(unknown) or not np.isfinite(z).all():
+        raise ValueError('Two nonempty finite score arrays required')
+    ix=np.argsort(-z,kind='stable')
+    pos=(ix>=len(known)).astype(int)
+    last=np.r_[z[ix][1:]!=z[ix][:-1],True]
+    def cum(v):
+        return np.r_[0,np.cumsum(v)[last]]
+    tp,fp=cum(pos),cum(1-pos)
+    tpr=tp/len(unknown)
+    fpr=fp/len(known)
+    precision=np.where(tp+fp==0,1,tp/(tp+fp).clip(min=1))
+    err=np.r_[~np.asarray(correct,dtype=bool),np.zeros(len(unknown),bool)][ix]
+    remaining=len(known)-fp
+    risk=(err.sum()-cum(err))/remaining.clip(min=1)
+    risk[remaining==0]=np.nan
+    return dict(threshold=np.r_[np.inf,z[ix][last]],tpr=tpr,fpr=fpr,precision=precision,
+                coverage=1-fpr,risk=risk,unknown_accept=1-tpr,
+                prevalence=len(unknown)/len(z),auroc=np.trapezoid(tpr,fpr),
+                ap=np.dot(np.diff(tpr),precision[1:]))
+43
+
+codex
+I checked eight frequent grouped-validation errors with Grad-CAM, transformer attention, and patch removal. In one image, attention highlighted a neighboring valve, but covering a different region changed the classifier’s score most. I’ve saved the maps and measurements and will keep the interpretation exploratory.
+exec
+/bin/bash -lc 'export PATH=/tmp/diaenv/bin:$PATH; export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 HF_HOME=$PWD/data/huggingface; test ! -e overnight/STOP && cat > operating_points.py <<'"'PY'
+\"\"\"Exploratory thresholds derived solely from the known calibration partition.\"\"\"
+import json
+from pathlib import Path
+import sys
+import pandas as pd
+import numpy as np
+from calibration import anomaly
+from frozen import source
+
+
+def screen(run):
+    folder = Path('reports')/run/'confidence'
+    meta = json.loads((folder/'results.json').read_text())
+    d = source()
+    val = d.query(\"grouped=='val'\")
+    cal = d.query(\"grouped=='calibration'\")
+    labels = pd.Index(json.loads(Path('manifests/parent-train-v1.json').read_text())['labels'])
+    y = labels.get_indexer(val.species)
+    with np.load(folder/'known.npz') as f:
+        assert np.array_equal(cal.annotation_id,f['calibration_ids'])
+        assert np.array_equal(val.annotation_id,f['validation_ids'])
+        base = anomaly(f['calibration'],meta['temperature'])
+        scores = anomaly(f['validation'],meta['temperature'])
+        ranks = np.argsort(-f['validation'],axis=1)
+    unknown = pd.read_csv(folder/'unknown_scores.csv',index_col=0)
+    u = pd.read_csv('manifests/unknown-d100-v1.csv')
+    dev = u[(u.reserve=='development') & u.parent.isin(val.parent)]
+    assert np.array_equal(unknown.index,dev.annotation_id)
+    rows = []
+    for key,x in base.items():
+        for level in (.5,.75,.9,.95):
+            t = np.quantile(x,level,method='higher')
+            keep = scores[key]<t
+            row = dict(score=key,calibration_quantile=level,threshold=t,
+                       known_reject=1-keep.mean(),accepted=keep.sum(),
+                       top1_error=(ranks[keep,0]"'!=y[keep]).mean(),
+                       top3_error=(ranks[keep,:3]!=y[keep,None]).all(1).mean())
+            for cat,g in dev.groupby('"'category'):
+                row[cat+'_accept'] = (unknown.loc[g.annotation_id,key]<t).mean()
+            rows.append(row)
+    frame = pd.DataFrame(rows)
+    frame.to_csv(folder/'exploratory.csv',index=False)
+    print(frame.to_string(index=False))
+
+
+if __name__=='__main__':
+    screen(sys.argv[1])
+PY
+python operating_points.py P3-00-d100v1-s42; ls data/episodes/* | wc -l; date -u" in /home/max/Projects/diatoms
+ succeeded in 2997ms:
+  score  calibration_quantile  threshold  known_reject  accepted  top1_error  top3_error  known_genus_accept  novel_genus_accept
+    msp                  0.50   0.438001      0.483961      5550    0.174414    0.056757            0.210356            0.229885
+    msp                  0.75   0.638309      0.240353      8170    0.272338    0.096940            0.511327            0.597701
+    msp                  0.90   0.750643      0.103394      9643    0.333921    0.137198            0.760518            0.758621
+    msp                  0.95   0.793855      0.055230     10161    0.356166    0.153725            0.864078            0.862069
+entropy                  0.50   1.453044      0.502557      5350    0.178505    0.041869            0.181230            0.183908
+entropy                  0.75   2.140277      0.254114      8022    0.274869    0.091000            0.469256            0.482759
+entropy                  0.90   2.566572      0.113157      9538    0.334766    0.133256            0.763754            0.758621
+entropy                  0.95   2.769767      0.067689     10027    0.353346    0.149097            0.883495            0.839080
+ energy                  0.50  -7.423810      0.533798      5014    0.234942    0.068209            0.275081            0.149425
+ energy                  0.75  -6.045238      0.286192      7677    0.295688    0.107073            0.569579            0.402299
+ energy                  0.90  -5.039075      0.125337      9407    0.341235    0.140534            0.818770            0.701149
+ energy                  0.95  -4.525244      0.069735     10005    0.356522    0.153123            0.886731            0.816092
+48
+Wed Dec 16 14:49:04 UTC 2026
+
+exec
+/bin/bash -lc 'export PATH=/tmp/diaenv/bin:$PATH; export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 HF_HOME=$PWD/data/huggingface; test ! -e overnight/STOP && cat > /tmp/dia6note <<'"'EOF'
+
+#### P7-P3-00-d100v1-s42 · exploratory coverage
+Run python operating_points.py P3-00-d100v1-s42. See reports/P3-00-d100v1-s42/confidence/exploratory.csv. Thresholds use only known calibration score quantiles. Rejecting at or above median entropy rejected 50.26% of known validation crops. Among 5,350 accepted, 17.85% missed top 1 and 4.19% missed top 3. Unknown false acceptance was 18.12% for familiar genera and 18.39% for novel genera. At the 90th percentile those rose to 76.38% and 75.86%. Keep mandatory review. No acceptable risk target or deployment threshold chosen. Repeat after calibration of selected grouped model.
+EOF
+for f in PLAN.md overnight/STATUS.md; do cat /tmp/dia6note >> \""'$f"; done
+ls data/episodes/*|wc -l; cat reports/P4-01/*/nested.csv; ls -l runs/P3-06*/; head -15 grouped.py' in /home/max/Projects/diatoms
+ succeeded in 0ms:
+51
+pct,examples,fraction,top3,macro_f1,rare
+1,416,0.010059972915457535,0.608182240818224,0.16103578356355036,0.0665728142745718
+5,2067,0.04998549042367963,0.6132961413296142,0.21740386827486488,0.13917062439736444
+10,4137,0.10004352872896112,0.6065086006508601,0.2362620169974133,0.2695804432702393
+25,10339,0.2500241826272006,0.599256159925616,0.23128414509157635,0.2889344291440693
+50,20680,0.5000967305088024,0.59581589958159,0.23523466439892862,0.3004192286621787
+100,41352,1.0,0.599628079962808,0.2405091743264432,0.32792453435337393
+total 175824
+-rw------- 1 max max       425 Dec 16 12:45 SHA256
+-rw------- 1 max max  45144769 Dec 16 12:45 best.pt
+-rw------- 1 max max       634 Dec 16 12:45 config.json
+-rw------- 1 max max       283 Dec 16 12:45 environment.json
+-rw------- 1 max max       353 Dec 16 12:45 history.json
+-rw------- 1 max max 134880730 Dec 16 12:45 last.pt
+"""P3 training metadata. Original cache order is unchanged."""
+import json
+from pathlib import Path
+import numpy as np
+import pandas as pd
+import phase2
+from prepare import TABLE,META,sha
+
+DATA=Path('manifests/parent-train-v1.csv.gz')
+INFO=Path('manifests/parent-train-v1.json')
+
+def prepare():
+    d=pd.read_csv(TABLE,keep_default_na=False)
+    g=pd.read_csv('manifests/parent-v1.csv')
+    m=json.loads(META.read_text())
+
+ succeeded in 164829ms:
+1685 38
+
+exec
+/bin/bash -lc 'export PATH=/tmp/diaenv/bin:$PATH; export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 HF_HOME=$PWD/data/huggingface; test ! -e overnight/STOP && python fewshot.py data/features/*' in /home/max/Projects/diatoms
+exec
+/bin/bash -lc 'export PATH=/tmp/diaenv/bin:$PATH; export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 HF_HOME=$PWD/data/huggingface; test ! -e overnight/STOP && tail -55 grouped.py; cat PHASE2.md | head -32; cat runs/P3-06*/config.json; date -u' in /home/max/Projects/diatoms
+ succeeded in 0ms:
+INFO=Path('manifests/parent-train-v1.json')
+
+def prepare():
+    d=pd.read_csv(TABLE,keep_default_na=False)
+    g=pd.read_csv('manifests/parent-v1.csv')
+    m=json.loads(META.read_text())
+    summary=json.loads(Path('reports/partitions.json').read_text())
+    assert sha(Path('manifests/parent-v1.csv'))==summary['sha256']
+    assert d.annotation_id.equals(g.annotation_id)
+    d['parent']=g.parent
+    d['official']=d.split
+    d['split']=g.grouped
+    # Reserve entire parents before validation, preserving model selection coverage.
+    c=pd.crosstab(d.parent[d.split=='val'],d.species)
+    rng=np.random.default_rng(42)
+    best=-1
+    for _ in range(4000):
+        ids=rng.choice(len(c),12,replace=False)
+        reserve=c.values[ids].sum(0)
+        if (reserve>=c.values.sum(0)).any():continue
+        score=(reserve>0).sum()-abs(reserve.sum()-len(d[d.split=='val'])*.2)/100
+        if score>best:
+            best=score
+            parents=c.index[ids]
+    d.loc[d.parent.isin(parents),'split']='calibration'
+    assert d.groupby('parent').split.nunique().max()==1
+    assert d.groupby('image_id').split.nunique().max()==1
+    assert d[d.split=='val'].species.nunique()==101
+    # Override both copies to avoid accidental reliance on original subset names.
+    d['subset']=d.split
+    d.to_csv(DATA,index=False,compression=dict(method='gzip',mtime=0))
+    m.update(mean=summary['mean'],std=summary['std'],manifest_sha=sha(DATA),
+        split_sha=sha(DATA),protocol='parent-v1-cal12',
+        counts=d[d.split=='train'].species.value_counts().loc[m['labels']].tolist())
+    INFO.write_text(json.dumps(m,indent=2))
+    table=d.groupby('split').agg(rows=('species','size'),parents=('parent','nunique'),species=('species','nunique'))
+    print(table,sha(DATA))
+    table.to_csv('reports/grouped.csv')
+
+def run():
+    import sys
+    recipe=sys.argv[sys.argv.index('--recipe')+1]
+    assert recipe in ('P3-00','P3-06')
+    assert sys.argv[1] in ('train','validate','verify','infer')
+    phase2.TABLE=DATA
+    phase2.META=INFO
+    phase2.RECIPES[recipe]=dict(phase2.RECIPES[recipe.replace('P3','P2')],grouped_sha=sha(Path(__file__)))
+    phase2.main()
+
+if __name__=='__main__':
+    import sys
+    if sys.argv[1:] == ['prepare']:
+        prepare()
+    else:
+        run()
+# Phase 2 handoff
+
+Start from the project root. Check overnight/STOP, local workers, runs/, Colab runtimes, sessions, GPU processes and /content/diatoms_p2/runs before every launch. Monitor existing work first. Use only one free standard Colab T4. Leave unrelated kernels alone. Keep connection information in memory only. No test evaluation during selection.
+
+## Data
+
+Local data/ude.zip is verified. If missing use python3 prepare.py fetch. Run python3 prepare.py build only for missing data. Preserve the pinned manifests when rebuilding in a staging directory. Compare the split and cache hashes before adoption. Use Python 3.11+ with numpy, pandas, opencv-python-headless, pillow, torch and torchvision. Run python3 inspect_data.py and python3 -m unittest discover -s tests -v. Local CPU tests used /tmp/diaenv/bin/python if still present. No local training.
+
+## Colab
+
+Use the Colab file transfer API to copy the following into /content/diatoms_p2, preserving relative paths. Upload the cache in chunks below 50 MB. Check existing files first. A fresh runtime needs no archive if the cache is transferred.
+
+- phase2.py, metrics.py, prepare.py, bundle.py, configs/recipes.json
+- manifests/d100-v1.json, manifests/d100-v1.csv.gz, data/d100-v1-96.npy
+- runs/P2-00-d100v1-s42 including smoke and last verified checkpoint if available
+
+Use a fresh Python process in that directory for each command. Check local STOP between commands and after each epoch. If present, export the latest checkpoint and exit. The runner also checks overnight/STOP in its own working directory.
+
+1. Run python3 phase2.py smoke once. Require 16 randomly sampled training examples fitted with zero weight decay, accuracy 1 and loss below 0.05. Inspect smoke/smoke.json and export.
+2. Run python3 phase2.py train --through 1 then export. Increment the absolute epoch target by one after each successful export through 12. The runner restores last.pt. Recheck history before retrying any interrupted command. Never overwrite a newer complete checkpoint with an older one.
+3. Run python3 phase2.py validate in a fresh process after epoch 12. Export again. Use python3 compare.py locally after verification. Investigate absolute validation macro F1 differences above 1 pp from 47.13% before advancing.
+4. Only after control verification use --recipe P2-01 through P2-05b in PLAN order with the correct epoch targets. P2-06 configuration depends on observed results. Keep the seed-42 control smoke file. Use --seed for paired repeats. Review before advancing each time.
+
+## Export after each step
+
+Run python3 bundle.py runs/P2-00-d100v1-s42 on Colab (substitute current run ID as needed). Transfer the resulting tar via the Colab files API to a new staging directory in the workspace. Compare sha256sum against the printed digest before extracting. Run python3 bundle.py staging/P2-00-d100v1-s42 --check on the extracted directory. Keep the previous verified copy until the new one passes. Place the checked directory under runs/ and run python3 phase2.py verify in a fresh local process for every exported best.pt. This compares fixed-batch FP32 logits. Only restore trusted last.pt files from this project. Update PLAN.md and overnight/STATUS.md with progress, hashes, and any blockers. If runtime storage is lost, re-upload the verified directory with the same source files and cache.
+{
+  "arch": "resnet18",
+  "init": "imagenet",
+  "stem": "rgb",
+  "norm": "imagenet",
+  "optimizer": "AdamW",
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "batch": 256,
+  "epochs": 12,
+  "augment": "quarter",
+  "loss": "ce",
+  "freeze": false,
+  "grouped_sha": "60a8eff0a3cecf887442f42264fa0a1b3cdc3d64a4a210bcd2d0d46f5502d599",
+  "recipe": "P3-06",
+  "seed": 42,
+  "code": {
+    "phase2.py": "b63a5eddf7a41bfdfe31d00169841a50be539e0cc64e3cb188348fb761ea2e7b",
+    "metrics.py": "85df963dbc5bf7e6f1415e503c5325e2c4bdb0af2c60d2c8a5005a1dff22e721",
+    "prepare.py": "e83d7c352edec783b31125bca509dad7c2c1d191555fa48604af30019405899f"
+  }
+}Wed Dec 16 14:49:24 UTC 2026
+
+ succeeded in 10322ms:
+                      top1              top3          
+                      mean       std    mean       std
+ways method   shot                                    
+10   centroid 1     0.4084  0.149178  0.6694  0.144518
+              5     0.5954  0.153773  0.8466  0.113111
+              10    0.6408  0.147713  0.8892  0.100914
+     nearest  1     0.4084  0.149178  0.6694  0.144518
+              5     0.5638  0.155557  0.8290  0.118182
+              10    0.6198  0.154647  0.8724  0.109829
+102  add_one  1     0.0380  0.191388  0.0800  0.271565
+              5     0.1800  0.384572  0.3000  0.458717
+              10    0.2480  0.432284  0.4120  0.492688
+
+exec
+/bin/bash -lc 'export PATH=/tmp/diaenv/bin:$PATH; export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 HF_HOME=$PWD/data/huggingface; test ! -e overnight/STOP && tail -18 probe.py; cat metrics.py | head -55; grep -n '"'P6-C\\|Phase 6' PLAN.md; date -u" in /home/max/Projects/diatoms
+ succeeded in 0ms:
+        print(history[-1],sha(last),flush=True)
+    if best is not None:
+        net.load_state_dict(best['model'])
+        with torch.no_grad():
+            torch.testing.assert_close(net.eval()(xv).cpu(),best['scores'])
+        np.savez_compressed(folder/'validation.npz',logits=best['scores'].numpy(),truth=truth,
+            specimen=val.annotation_id.to_numpy(),source=val.image_id.to_numpy())
+        (folder/'metrics.json').write_text(json.dumps(dict(cfg=cfg,history=history,
+            selected=best['epoch'],metrics=metrics(truth,best['scores'].numpy(),meta['counts'])),indent=2))
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser()
+    p.add_argument('root',type=Path)
+    p.add_argument('rep',choices=['cls','mean','masked'])
+    p.add_argument('head',choices=['linear','mlp'])
+    p.add_argument('--seed',type=int,default=42)
+    p.add_argument('--through',type=int,default=1)
+    train(**vars(p.parse_args()))
+import numpy as np
+
+
+def metrics(y, scores, counts):
+    y, scores, counts = map(np.asarray, (y, scores, counts))
+    n = len(counts)
+    if scores.shape != (len(y), n) or not np.isfinite(scores).all():
+        raise ValueError('Invalid logits')
+    rank = np.argsort(-scores, axis=1, kind='stable')
+    cm = np.zeros((n, n), dtype=int)
+    np.add.at(cm, (y, rank[:, 0]), 1)
+    support, predicted, tp = cm.sum(1), cm.sum(0), cm.diagonal()
+    if not support.all():
+        raise ValueError('Incomplete evaluation split')
+    precision = tp / predicted.clip(min=1)
+    recall = tp / support
+    f1 = 2 * tp / (support + predicted)
+    result = {f'top{k}': float((rank[:, :k] == y[:, None]).any(1).mean())
+              for k in (1, 3, 5)}
+    result.update(macro_f1=float(f1.mean()), balanced_accuracy=float(recall.mean()),
+                  precision=precision.tolist(), recall=recall.tolist(),
+                  f1=f1.tolist(), support=support.tolist())
+    for key, mask in [('rare', counts < 100), ('mid', (counts >= 100) & (counts < 300)),
+                      ('common', counts >= 300)]:
+        if mask.any():
+            result[key] = dict(classes=int(mask.sum()), recall=float(recall[mask].mean()),
+                               macro_f1=float(f1[mask].mean()))
+    return result
+230:## Phase 6 · Label efficiency, self-supervision and retrieval
+257:### P6-C · Rare taxa and few-shot identification
+487:#### P6-C-audit · 6h slot
+Wed Dec 16 14:49:33 UTC 2026
+
+exec
+/bin/bash -lc 'export PATH=/tmp/diaenv/bin:$PATH; export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 HF_HOME=$PWD/data/huggingface; test ! -e overnight/STOP && sed -i '"'s/"'^- '"\\[ \\] Evaluate 1-, 5-/- [x] Evaluate 1-, 5-/;s/"'^- '"\\[ \\] Report mean episodic/- [x] Report mean episodic/' PLAN.md
+cat > /tmp/dia6note <<'EOF'
+
+#### P6-C-dev-s42 · frozen DINOv2 episodes
+HF_HOME="'$PWD/data/huggingface HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 python fewshot.py data/features/* uses 38 eligible development species, 1,685 crops, train parents for support and validation parents for queries. reports/P6-C-dev-s42 includes pool.csv, draws.npy (query followed by ten nested support IDs per class), episodes.csv and summary.csv. In 500 ten-way episodes with one query per class, centroid top 1 averaged 40.84%, 59.54%, 64.08% at 1/5/10 shots, with episode SD 14.92, 15.38, 14.77 pp. Top 3 reached 66.94%, 84.66%, 88.92%. Nearest example per class reached 40.84%, 56.38%, 61.98% top 1. Adding only the first novel class to all 101 D100 training centroids without retraining gave 24.80% top 1 and 41.20% top 3 on its query at ten shots. Episodes reuse specimens, so SD describes episode variation. Small candidate lists overstate practical retrieval performance. No final reserve or test scoring. Keep review mandatory. Next resume P3-06 per RESUME.md, then P4-01.
+EOF
+for f in PLAN.md overnight/STATUS.md; do cat /tmp/dia6note >> "$f"; done
+sha256sum data/episodes/*/*.npz reports/P6-C-dev-s42/* manifests/d{50,25}-audit.csv.gz > reports/episodes.sha256
+sha256sum -c reports/episodes.sha256 --quiet
+ls -l reports/P6-C-dev-s42' in /home/max/Projects/diatoms
+ succeeded in 59ms:
+total 672
+-rw------- 1 max max 440128 Dec 16 14:49 draws.npy
+-rw------- 1 max max 116045 Dec 16 14:49 episodes.csv
+-rw------- 1 max max 122642 Dec 16 14:49 pool.csv
+-rw------- 1 max max    693 Dec 16 14:49 summary.csv
+
+exec
+/bin/bash -lc 'export PATH=/tmp/diaenv/bin:$PATH; export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 HF_HOME=$PWD/data/huggingface; test ! -e overnight/STOP && python - <<'"'PY'
+from pathlib import Path
+p=Path('probe.py')
+s=p.read_text()
+i=s.index('    net=(')
+j=s.index('    opt=',i)
+s=s[:i]+\"\"\"    net=make_head(head,len(labels)).cuda()
+\"\"\"+s[j:]
+s=s.replace('def train(','''def make_head(head,n):
+    if head=='linear':
+        return nn.Linear(384,n)
+    if head=='mlp':
+        return nn.Sequential(nn.Linear(384,256),nn.GELU(),nn.Linear(256,n))
+    raise ValueError(head)
+
+
+def train(''')
+s=s.replace(\"    train,val,x,v=read(root)\",\"    torch.cuda.reset_peak_memory_stats()\\n    train,val,x,v=read(root)\")
+s=s.replace(\"batch=256,lr=\", \"\"\"device=torch.cuda.get_device_name(),parameters=sum(p.numel() for p in
+             make_head(head,len(labels)).parameters()),batch=256,lr=\"\"\")
+s=s.replace('history.append(dict(epoch=epoch,','history.append(dict(epoch=epoch,steps=epoch*((len(y)+255)//256),\\n                            peak_bytes=torch.cuda.max_memory_allocated(),')
+p.write_text(s)
+PY
+cat > verify_probe.py <<'PY'
+\"\"\"Verify an exported head on CPU without optimizer updates or access to a T4.\"\"\"
+from pathlib import Path
+import json
+import sys
+import numpy as np
+import pandas as pd
+import torch
+from probe import make_head
+from prepare import sha
+from retrieval import read
+from metrics import metrics
+
+
+@torch.inference_mode()
+def replay(ck,validation):
+    head = make_head(ck['cfg']['head'],ck['best']['scores'].shape[1])
+    head.load_state_dict(ck['best']['model'])
+    logits = head.eval()((validation-ck['mean'])/ck['std'].clamp_min(1e-6))
+    torch.testing.assert_close(logits,ck['best']['scores'],atol=1e-4,rtol=1e-4)
+
+
+def verify(root,folder):
+    ck = torch.load(folder/'last.pt',weights_only=True,map_location='cpu')
+    cfg = ck['cfg']
+    assert cfg['cache']==root.name and cfg['code']==sha(Path('probe.py'))
+    train,val,x,v = read(root)
+    j = ['cls','mean','masked'].index(cfg['rep'])
+    std,mu = torch.std_mean(torch.from_numpy(x[:,j]),dim=0)
+    torch.testing.assert_close(ck['mean'],mu)
+    torch.testing.assert_close(ck['std'],std)
+    replay(ck,torch.from_numpy(v[:,j]))
+    meta = json.loads(Path('manifests/parent-train-v1.json').read_text())
+    labels = pd.Index(meta['labels'])
+    assert train.species.value_counts().loc[labels].tolist()==meta['counts']
+    report = json.loads((folder/'metrics.json').read_text())
+    assert report['cfg']==cfg and report['history']==ck['history']
+    assert [h['epoch'] for h in ck['history']]==list(range(1,len(ck['history'])+1))
+    best = max(ck['history'],key=lambda h:h['macro_f1'])
+    assert best['epoch']==report['selected']==ck['best']['epoch']
+    with np.load(folder/'validation.npz') as f:
+        for key,target in [('specimen',val.annotation_id),('source',val.image_id),
+                           ('truth',labels.get_indexer(val.species)),('logits',ck['best']['scores'].numpy())]:
+            np.testing.assert_array_equal(f[key],target)
+        m = metrics(f['truth'],f['logits'],meta['counts'])
+        assert m==report['metrics'] and m['macro_f1']==best['macro_f1']==ck['best']['f1']
+    print(folder.name,len(ck['history']),best['epoch'],best['macro_f1'],sha(folder/'last.pt'))
+
+
+if __name__=='__main__':
+    verify(*map(Path,sys.argv[1:]))
+PY
+cat > tests/test_probe.py <<'PY'
+import unittest
+import torch
+from probe import make_head
+from verify_probe import replay
+
+
+class Probe(unittest.TestCase):
+    def test_replay(self):
+        for kind in ['linear','mlp']:
+            net = make_head(kind,3)
+            x = torch.randn(7,384)
+            ck = dict(cfg=dict(head=kind),mean=torch.ones(384),std=torch.full((384,),2.),
+                      best=dict(scores=net((x-1)/2).detach(),model=net.state_dict()))
+            replay(ck,x)
+            ck['best']['scores'][2,1] += .1
+            with self.assertRaises(AssertionError):
+                replay(ck,x)
+PY
+python -m unittest discover -s tests -v > reports/tests-6h.log 2>&1; tail -8 reports/tests-6h.log" in /home/max/Projects/diatoms
+ succeeded in 8578ms:
+test_votes (test_shift.Shift.test_votes) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 5.723s
+
+OK
+/tmp/tmpyeh2bikh/example.tar de74854add50deeca9b2c1e3ddc6ee397176e956e1fbb649868685dfceb0a07f
+Verified 1 files
+
+codex
+The few-shot results show how much the candidate list matters. With ten examples per species, the novel species appeared in the top three 88.92% of the time among ten candidates. When added to all 101 D100 species, it appeared in the top three 41.20% of the time. I’ve saved the sampled IDs and am checking that future probe exports can be verified locally.
+exec
+/bin/bash -lc 'export PATH=/tmp/diaenv/bin:$PATH; export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 HF_HOME=$PWD/data/huggingface; test ! -e overnight/STOP && date -u; ps -eo pid,comm | grep -E '"'python|colab|codex'; test "'! -e overnight/STOP; ls runs/P4*' in /home/max/Projects/diatoms
+ exited 2 in 0ms:
+Wed Dec 16 14:50:22 UTC 2026
+      1 codex
+ls: cannot access 'runs/P4*': No such file or directory
+
+mcp: colab/get_subscription started
+mcp: colab/get_subscription (completed)
+mcp: colab/list_runtime_specs started
+mcp: colab/list_runtime_specs (completed)
+mcp: colab/list_runtimes started
+mcp: colab/list_runtimes (completed)
+mcp: colab/create_runtime started
+mcp: colab/create_runtime (failed)
+exec
+/bin/bash -lc 'export PATH=/tmp/diaenv/bin:$PATH; export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 HF_HOME=$PWD/data/huggingface; test ! -e overnight/STOP && cat > nested_retrieval.py <<'"'PY'
+\"\"\"Compare the two frozen gallery rules with identical labeled examples.\"\"\"
+from pathlib import Path
+import sys
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import torch
+from retrieval import read,votes
+from metrics import metrics
+
+
+def compare(root):
+    train,val,x,v = read(root)
+    folder = Path('reports/P4-01')/root.name
+    sub = pd.read_csv('manifests/parent-nested42.csv').set_index('annotation_id').loc[train.annotation_id]
+    assert np.array_equal(sub.species,train.species)
+    labels = pd.Index(sorted(train.species.unique()))
+    a,y = labels.get_indexer(train.species),labels.get_indexer(val.species)
+    normalize = torch.nn.functional.normalize
+    bank = normalize(torch.from_numpy(x[:,0]))
+    q = normalize(torch.from_numpy(v[:,0]))
+    prev = np.zeros(len(train),bool)
+    rows = []
+    for pct in (1,5,10,25,50,100):
+        keep = sub[str(pct)].to_numpy()==1
+        assert np.all(keep[prev])
+        prev = keep
+        b = bank[keep]
+        centers = normalize(torch.stack([b[a[keep]==i].mean(0) for i in range(len(labels))]))
+        cos = (q@centers.T).numpy()
+        hits = []
+        for batch in q.split(256):
+            if Path('overnight/STOP').exists():
+                raise SystemExit()
+            hits.append((batch@b.T).topk(15).indices)
+        nearest = torch.cat(hits).numpy()
+        scores = votes(nearest,a[keep],len(labels),5)+cos*1e-7
+        m = metrics(y,scores,np.bincount(a))
+        rows.append(dict(pct=pct,examples=int(keep.sum()),macro_f1=m['macro_f1'],
+                         top3=m['top3'],rare=m['rare']['recall']))
+    tab = pd.DataFrame(rows)
+    ref = pd.read_csv(folder/'nested.csv')
+    np.testing.assert_array_equal(tab.examples,ref.examples)
+    tab.to_csv(folder/'nested-k5.csv',index=False)
+    fig,axes = plt.subplots(1,3,figsize=(11,3.8),layout='constrained')
+    for ax,key,title in zip(axes,['macro_f1','top3','rare'],['Macro F1','Top 3','Rare recall']):
+        for data,name,color in [(ref,'Centroid','#9d4912'),(tab,'5 neighbors','#006c71')]:
+            ax.plot(data.examples,data[key]*100,'o-',label=name,color=color)
+        ax.set(xscale='log',xlabel='Labeled crops',ylabel=title+' (%)')
+        ax.spines[['top','right']].set_visible(False)
+        ax.grid(axis='y',alpha=.2)
+    axes[0].legend(frameon=False)
+    fig.suptitle('Frozen DINOv2 CLS  /  Grouped validation  /  Subset seed 42')
+    fig.savefig(folder/'nested.png',dpi=140)
+    print(tab)
+
+
+if __name__=='__main__':
+    compare(Path(sys.argv[1]))
+PY
+python nested_retrieval.py data/features/*; head -6 reports/P4-01/*/comparison.csv" in /home/max/Projects/diatoms
+ succeeded in 9926ms:
+/home/max/.config/matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /tmp/matplotlib-6cbxyez1 because there was an issue with the default path (/home/max/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+   pct  examples  macro_f1      top3      rare
+0    1       416  0.122851  0.608182  0.025172
+1    5      2067  0.192721  0.704231  0.066292
+2   10      4137  0.234531  0.737424  0.127802
+3   25     10339  0.267378  0.770618  0.148371
+4   50     20680  0.305403  0.779172  0.174901
+5  100     41352  0.324610  0.796467  0.199751
+,macro_f1,top1,top3,rare_recall
+cls-centroid,0.2405091743264432,0.35258019525801954,0.599628079962808,0.32792453435337393
+cls-k1,0.30379405860025643,0.5554625755462576,0.7231985123198512,0.2174945248050318
+cls-k5,0.32461006609940124,0.6170153417015342,0.796466759646676,0.19975062831384902
+cls-k15,0.3078696829395385,0.6313342631334263,0.8245467224546722,0.1563435039905628
+mean-centroid,0.11181105299632102,0.1683867968386797,0.35592747559274757,0.13515412080765113
+
+exec
+/bin/bash -lc 'export PATH=/tmp/diaenv/bin:$PATH; export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 HF_HOME=$PWD/data/huggingface; test ! -e overnight/STOP && cat >> RESUME.md <<'"'EOF'
+
+For every P4-01 head export transfer last.pt, metrics.json and validation.npz to staging with matching checksums. From the local project root run "'`OMP_NUM_THREADS=2 python3 verify_probe.py data/features/31d3777a3ee46da05fbf5eea2de0e1a705a76d7dcaff490a7469308b519e7eb0 staging/P4-01-cls-linear-s42` (substitute actual staged folder). Preserve the previous export until verification passes. The verifier checks training statistics, best-head replay on CPU, IDs and metrics. Only synthetic replay has been tested so far. Use unchanged probe.py for every epoch. With /tmp/diaenv still installed use `export PATH=/tmp/diaenv/bin:$PATH` locally.
+EOF
+cat > /tmp/dia6note <<'"'EOF'
+
+#### P4-01 probe readiness / P6-A-k5-s42
+probe.py now logs head parameters, steps, peak CUDA allocation and accelerator. verify_probe.py provides fresh-process CPU replay after export per RESUME.md. Synthetic checks for both heads passed including rejection of modified logits. No trained head yet.
+Run OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 python nested_retrieval.py data/features/* for reports/P4-01/<cache>/nested-k5.csv and nested.png. Same grouped validation and subset IDs as centroid. Frozen CLS five-neighbor voting macro F1 rose from 23.45% at 4,137 labels to 32.46% at 41,352. Top 3 rose from 73.74% to 79.65%. Full-gallery scores agree with comparison.csv. Rare recall was lower than centroid at full size (19.98% vs 32.79%). One subset seed, no optimizer steps or additional local unlabeled examples. GPU learning curves await training.
+EOF
+for f in PLAN.md overnight/STATUS.md; do cat /tmp/dia6note >> \""'$f"; done
+sha256sum -c --quiet reports/features.sha256 && sha256sum -c --quiet reports/episodes.sha256 && echo verified
+date -u; ls overnight/STOP || true; cat reports/tests-6h.log | grep -E '"'Ran |"'^OK'"'" in /home/max/Projects/diatoms
+ succeeded in 1299ms:
+verified
+Wed Dec 16 14:51:13 UTC 2026
+ls: cannot access 'overnight/STOP': No such file or directory
+Ran 19 tests in 5.723s
+OK
+
+codex
+All 19 tests passed, including checks that reject altered probe logits. The label-efficiency comparison also reproduced the existing full-gallery score. Five-neighbor voting improved overall macro F1, while the centroid method recovered more rare species. The latest free T4 request still failed, so I’m recording the exact resume point and remaining prerequisites.
+exec
+/bin/bash -lc 'export PATH=/tmp/diaenv/bin:$PATH; export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 HF_HOME=$PWD/data/huggingface; test ! -e overnight/STOP && cat > /tmp/dia6end <<'"'EOF'
+
+## 6h handoff · 2026-12-16 14:51 UTC
+
+**Resume P3-06-d100v1-s42 at epoch 2.** No assigned runtime or active training. Free standard T4 allocation failed precondition again at 14:50 UTC. Check STOP, workers, artifacts, subscription, runtimes and sessions before retrying. Follow RESUME.md steps 2–7. After restoring and verifying epoch 1 use "'`python3 grouped.py train --recipe P3-06 --through 2`, export and verify each epoch through 12, validate, run the paired parent comparison and then train P4-01 CLS linear and MLP sequentially.
+
+Phase 2 including P2-00 remains verified. New development results include 64.08% ten-way ten-shot centroid accuracy, dropping to 24.80% on novel queries added to 101 D100 classes. See reports/P6-C-dev-s42/summary.csv. Matched occlusion, nested retrieval, release overlap and exploratory rejection reports saved above. All 19 tests passed in reports/tests-6h.log. Feature and episode checksums passed. No new test scoring.
+
+Keep the assistant in review mode. Model selection, final calibration, risk agreement, external examples, guide verification and device/user evaluation remain open. Additional training depends on free compute. Keep D25 reserves sealed against training. No full-field trigger. Plan incomplete.
+EOF
+for f in PLAN.md overnight/STATUS.md; do cat /tmp/dia6end >> "$f"; done
+test ! -e overnight/PLAN_COMPLETE && test ! -e overnight/STOP && echo '"'markers absent'; ls -l reports/P4-01/*/nested.png; ps -eo pid,comm | grep -E 'python|colab|codex'" in /home/max/Projects/diatoms
+ succeeded in 0ms:
+markers absent
+-rw------- 1 max max 107572 Dec 16 14:50 reports/P4-01/31d3777a3ee46da05fbf5eea2de0e1a705a76d7dcaff490a7469308b519e7eb0/nested.png
+      1 codex
+
+codex
+Updated `PLAN.md` and `overnight/STATUS.md` with results, blockers, and exact resume instructions.
+
+- **Phase 2** remains complete, including P2-00.
+- **Phase 3** is paused at P3-06 epoch 1/12. The checkpoint verified successfully, but free T4 allocation remains unavailable.
+- **Phases 4–7** advanced through probe verification, attribution analysis, label-efficiency comparisons, few-shot retrieval, and exploratory rejection analysis.
+- All **19 tests passed**, along with feature and episode checksum verification.
+
+The next training step is P3-06 epoch 2. No training remains active, no test data was scored, and the plan completion marker was left absent.
+tokens used
+58,981
+Updated `PLAN.md` and `overnight/STATUS.md` with results, blockers, and exact resume instructions.
+
+- **Phase 2** remains complete, including P2-00.
+- **Phase 3** is paused at P3-06 epoch 1/12. The checkpoint verified successfully, but free T4 allocation remains unavailable.
+- **Phases 4–7** advanced through probe verification, attribution analysis, label-efficiency comparisons, few-shot retrieval, and exploratory rejection analysis.
+- All **19 tests passed**, along with feature and episode checksum verification.
+
+The next training step is P3-06 epoch 2. No training remains active, no test data was scored, and the plan completion marker was left absent.

@@ -1,0 +1,30 @@
+test_temperature (test_calibration.Check.test_temperature) ... ok
+test_unknown (test_calibration.Check.test_unknown) ... ok
+test_disjoint (test_fewshot.Episodes.test_disjoint) ... ok
+test_rank (test_fewshot.Episodes.test_rank) ... ok
+test_alignment (test_overnight.DevelopmentChecks.test_alignment) ... ok
+test_examples (test_overnight.DevelopmentChecks.test_examples) ... ok
+test_hierarchy (test_overnight.DevelopmentChecks.test_hierarchy) ... ok
+test_nested (test_overnight.DevelopmentChecks.test_nested) ... ok
+test_frozen (test_partitions.Protocol.test_frozen) ... ok
+test_missing_prediction (test_phase2.Checks.test_missing_prediction) ... ok
+test_padding (test_phase2.Checks.test_padding) ... ok
+test_export_corruption (test_phase2.Runner.test_export_corruption) ... ok
+test_manifest (test_phase2.Runner.test_manifest) ... ok
+test_pairing (test_phase2.Runner.test_pairing) ... ok
+test_recipes (test_phase2.Runner.test_recipes) ... ok
+test_reload_and_rng (test_phase2.Runner.test_reload_and_rng) ... ok
+test_invalid (test_preview.InputChecks.test_invalid) ... ok
+test_patch (test_preview.InputChecks.test_patch) ... ok
+test_valid (test_preview.InputChecks.test_valid) ... ok
+test_replay (test_probe.Probe.test_replay) ... ok
+test_group_calibration (test_shift.Shift.test_group_calibration) ... ok
+test_resampling (test_shift.Shift.test_resampling) ... ok
+test_votes (test_shift.Shift.test_votes) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 7.298s
+
+OK
+/tmp/tmplrb2ebmg/example.tar 760a2b2d5e5c2b57f1684ea7a045125075d82bfaa7a452cf675ae4aef7b1ce58
+Verified 1 files

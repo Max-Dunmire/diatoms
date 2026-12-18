@@ -1,0 +1,4 @@
+{"run": "W-res-direct-10", "weight": "8c3588d756d579fc2cb3929409eb13c3351f01c0555c4fe115dd6530ef51b6bb", "max_gap": 0.0, "identical_top3": 16, "gpu": "NVIDIA RTX 6000 Ada Generation", "count": 1616}
+{"run": "W-res-direct-100", "weight": "986c85547c3a3bbc55f0c03a0e4d55e3e8e1847ca5b42793298256b2b484f92f", "max_gap": 0.0, "identical_top3": 16, "gpu": "NVIDIA RTX 6000 Ada Generation", "count": 1616}
+{"run": "W-res-local-10", "weight": "a5d8f3bab45622210474edd2eaa74627693ff7665c034973d1ba4ecacbb7e4ce", "max_gap": 0.0, "identical_top3": 16, "gpu": "NVIDIA RTX 6000 Ada Generation", "count": 1616}
+{"run": "W-res-local-100", "weight": "d7e18d807d48fc6da53c67a2c24f91d958d0df1e3967679ad91cc30c9c2acb46", "max_gap": 0.0, "identical_top3": 16, "gpu": "NVIDIA RTX 6000 Ada Generation", "count": 1616}

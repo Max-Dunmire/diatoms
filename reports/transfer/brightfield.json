@@ -1,0 +1,20 @@
+{
+  "archive_sha": "77a82c74d12c0707e861d9b324b47e6a74e316aefe25a3501f596c7a80a0b4f4",
+  "mask_sha": "19b7ceef05d4a21bb3eec9988ee0b61dd0eeb940fb690125f14bb5919ae8ae44",
+  "excluded": [
+    "A24"
+  ],
+  "fields": 99,
+  "crops": 1393,
+  "mean": 0.569927820636211,
+  "std": 0.21726114001791438,
+  "std_percentiles": [
+    8.173167204130493,
+    18.517262496976798,
+    31.094166090260476,
+    44.37015913664271,
+    69.24515857307884
+  ],
+  "pixel_sha": "c350d26eb40db2c94d39b778bec6eaca04a1f34ffde9fd001038fc14fb30a1b6",
+  "manifest_sha": "5ac361a2bafe0f8698f5d66ea58901aa30258735c009b5e1a3097f88aa6f9fbd"
+}

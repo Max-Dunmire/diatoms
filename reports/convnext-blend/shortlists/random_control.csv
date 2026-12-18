@@ -1,0 +1,3 @@
+method,expanded_fraction,expected_random_gain,observed_gain
+entropy,0.3528591352859136,108.32775453277549,280
+extra_mass,0.3622501162250116,111.21078568107855,287

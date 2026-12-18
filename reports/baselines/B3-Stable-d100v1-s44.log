@@ -1,0 +1,4 @@
+-: OK
+0443c58cc7c7230eb6930142382b28a4cbe561fe87879c90ea840e72e1d818a0  runs/B3-Stable-d100v1-s44/best.pt
+Fixed batch reload passed 12
+{"gpu": "NVIDIA A40", "torch": "2.8.0+cu128", "cuda": "12.8", "cudnn": 91002, "torchvision": "0.23.0+cu128", "python": "3.12.3", "opencv": "4.11.0", "numpy": "2.1.2", "pandas": "2.2.3", "epoch": 12, "max_gap": 0.0, "disputed_gap": 0.0, "logits": 1616, "top3_matches": 16}

@@ -1,0 +1,9 @@
+query,truth,predicted,count,within_genus,true_neighbor,pred_neighbor,nearest
+14870998,Achnanthidium jackii,Achnanthidium minutissimum,204,True,13656941,14096363,13656941
+12749356,Nitzschia soratensis,Nitzschia inconspicua,106,True,13776246,14649853,14649853
+14924501,Achnanthidium minutissimum,Achnanthidium jackii,81,True,13666406,14924204,13666406
+13154983,Planothidium lanceolatum,Planothidium frequentissimum,71,True,13589898,13203613,12774682
+14206558,Luticola frequentissima,Cocconeis placentula,97,False,14207219,14492517,14207219
+13891414,Cyclotella meduanae,Discostella pseudostelligera,76,False,13934314,13943284,13943284
+16090023,Crenotia rumrichorum,Achnanthidium minutissimum,58,False,16091545,15267875,16091545
+17673472,Sellaphora nigri,Achnanthidium minutissimum,52,False,12704552,15012875,13831500

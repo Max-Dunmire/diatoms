@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Diatom study · Independent review</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1060px;margin:0 auto;padding:24px;background:#f7f6ee;color:#173d39;font:16px/1.5 system-ui}
+header,nav,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #c0d1cb;padding-bottom:16px}
+header strong{letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+h1{font:normal 36px Georgia,serif;margin:24px 0 8px}
+p{margin:6px 0 16px;color:#48635d}
+main{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin:16px 0}
+section{min-width:0}
+#frame{height:420px;background:#e1e9e5;border:1px solid #c9d8d2;border-radius:10px;overflow:auto;display:grid}
+#crop{margin:auto;max-width:100%;max-height:412px;object-fit:contain}
+#crop.zoom{max-width:none;max-height:none}
+button,.button,input,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #9db3ac;border-radius:6px;padding:9px 12px}
+button,.button{cursor:pointer;font-weight:600;font-size:14px}
+button:disabled{opacity:.5;cursor:default}
+.primary{background:#16594e;color:#fff;border-color:#16594e}
+input[type=text],textarea,select{display:block;width:100%;margin:5px 0 14px}
+fieldset{border:none;padding:0;margin:0 0 14px}
+label,legend{font-weight:600}
+fieldset label{font-weight:400;display:inline-block;margin-right:10px}
+#progress,small{font-size:14px}
+nav{border-top:1px solid #c0d1cb;padding:15px 0}
+.actions{margin:10px 0}
+#message{min-height:1.5em}
+@media(max-width:720px){body{padding:16px}main{grid-template-columns:1fr;gap:8px}#frame{height:260px}#crop{max-height:255px}}
+</style>
+<header><strong>Diatom study · Blind review</strong><span id="progress" aria-live="polite"></span></header>
+<h1 id="heading"></h1>
+<p>Identify the specimen as precisely as the image allows. Record your own judgment before looking at any references. The crop has no scale bar.</p>
+<main>
+<section>
+<div id="frame"><img id="crop" alt="Unlabeled grayscale diatom crop"></div>
+<div class="actions"><small id="size"></small><button id="zoom">Magnify 2×</button></div>
+</section>
+<section id="entry">
+<label for="level">How far can you identify it?</label>
+<select id="level"><option value="">Choose a level</option><option value="species">Species</option><option value="genus">Genus only</option><option value="uncertain">Uncertain</option><option value="unusable">Image unusable</option></select>
+<label for="label">Species or genus</label>
+<input id="label" type="text" autocomplete="off" placeholder="Leave blank if unknown">
+<fieldset><legend>What limits identification?</legend>
+<label><input type="checkbox" value="blur">Blur</label>
+<label><input type="checkbox" value="overlap">Overlap</label>
+<label><input type="checkbox" value="debris">Debris</label>
+<label><input type="checkbox" value="truncation">Clipped ends</label>
+<label><input type="checkbox" value="orientation">Orientation</label>
+<label><input type="checkbox" value="fine detail">Missing fine detail</label>
+<label><input type="checkbox" value="other">Other</label>
+</fieldset>
+<label for="notes">Diagnostic features or alternatives</label>
+<textarea id="notes" rows="3" placeholder="Optional notes"></textarea>
+</section>
+</main>
+<nav><button id="previous">Previous</button><button id="unfinished">Next unfinished</button><button class="primary" id="next">Next crop →</button></nav>
+<div class="actions"><button id="save" class="primary">Download ratings</button><button id="load">Resume from file</button><input type="file" id="file" hidden accept=".json"></div>
+<p id="message" role="status"></p>
+<small>Private research material. All work stays in this tab. Download your ratings before closing it. To continue later, open this page and load your saved file.</small>
+<script>
+const panel='__VERSION__', cases=__PANEL__;
+const el=id=>document.getElementById(id);
+const boxes=Array.from(document.querySelectorAll('fieldset input'));
+const empty=()=>({level:'', label:'', issues:[], notes:''});
+let ratings=Object.fromEntries(cases.map(c=>[c.case,empty()])), index=0, dirty=false;
+const complete=r=>Boolean(r.level && (['uncertain','unusable'].includes(r.level)||r.label.trim()));
+function progress(){
+ const count=Object.values(ratings).filter(complete).length;
+ el('progress').textContent=count+' of '+cases.length+' complete';
+ el('unfinished').disabled=count===cases.length;
+ el('message').textContent=count===cases.length?'Review complete. Download the finished ratings.':
+   (['species','genus'].includes(el('level').value)&&!el('label').value.trim()?'Enter a name to complete this identification.':'');
+}
+function show(i){
+ index=i;
+ const c=cases[i], r=ratings[c.case], image=el('crop');
+ el('heading').textContent='Specimen '+c.case;
+ image.className='';image.style.width='';el('zoom').textContent='Magnify 2×';
+ image.onload=()=>{el('size').textContent=image.naturalWidth+' × '+image.naturalHeight+' pixels';};
+ image.src='data:image/png;base64,'+c.image;
+ for(const name of ['label','level','notes'])el(name).value=r[name];
+ boxes.forEach(b=>b.checked=r.issues.includes(b.value));
+ el('previous').disabled=i===0;el('next').disabled=i===cases.length-1;
+ progress();
+}
+el('entry').oninput=()=>{
+ ratings[cases[index].case]={level:el('level').value,label:el('label').value,notes:el('notes').value,
+   issues:boxes.filter(b=>b.checked).map(b=>b.value)};
+ dirty=true;progress();
+};
+el('zoom').onclick=()=>{
+ const im=el('crop'), zoom=im.classList.toggle('zoom');
+ im.style.width=zoom?im.naturalWidth*2+'px':'';
+ el('zoom').textContent=zoom?'Fit image':'Magnify 2×';
+};
+el('previous').onclick=()=>show(index-1);
+el('next').onclick=()=>show(index+1);
+el('unfinished').onclick=()=>{
+ for(let k=1;k<=cases.length;k++){
+  const i=(index+k)%cases.length;
+  if(!complete(ratings[cases[i].case])){show(i);break;}
+ }
+};
+el('save').onclick=()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({panel,ratings},null,2)],{type:'application/json'}));
+ a.download='diatom-ratings-'+panel+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+ dirty=false;el('message').textContent='Check your downloads for the ratings file.';
+};
+el('load').onclick=()=>el('file').click();
+el('file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;e.target.value='';
+ try{
+  const data=JSON.parse(await file.text());
+  if(data.panel!==panel||Object.keys(data.ratings).length!==cases.length)throw Error();
+  for(const c of cases){
+   const r=data.ratings[c.case];
+   if(!Array.from(el('level').options).some(o=>o.value===r.level)||typeof r.label!=='string'||
+    typeof r.notes!=='string'||!Array.isArray(r.issues)||!r.issues.every(x=>boxes.some(b=>b.value===x)))throw Error();
+  }
+  if(dirty&&!confirm('Replace unsaved ratings with this file?'))return;
+  ratings=data.ratings;dirty=false;show(Math.max(0,cases.findIndex(c=>!complete(ratings[c.case]))));
+ }catch{el('message').textContent='Choose a ratings file downloaded from this panel.'}
+};
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue='';}};
+show(0);
+</script>
+</html>
